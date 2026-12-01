@@ -51,7 +51,7 @@ extension Balance {
     /// 스카우트가 오는 구단은 내 리그보다 이만큼 위까지다 (같은 리그 포함). 한 번에 두 리그까지만 뛰어오를 수 있다.
     public static let careerScoutTierReach = 2
     /// 한 번에 나를 지켜보는 구단 수.
-    public static let careerScoutMax = 3
+    public static let careerScoutMax = 5
     /// 이 관심도를 넘은 구단이 이적 기간에 제안한다. 이적을 요청했으면, 계약이 끝났으면 문턱이 낮아진다.
     public static let careerScoutOfferInterest = 70.0
     public static let careerScoutOfferInterestRequested = 50.0
@@ -166,6 +166,10 @@ extension Balance {
     public static let careerFameAward = 8.0
     /// 한계 돌파 훈련: 잠재력을 +1 올리는 데 드는 훈련 포인트.
     public static let careerBreakthroughCost = 15_000_000
+    /// 한계 초월: 잠재력이 99에 닿은 뒤에도 한계 돌파 훈련으로 잠재력과 능력치의 천장을 이 값까지 올릴 수 있다 (내 선수만).
+    public static let careerTranscendMax = 120.0
+    /// 한계 초월 비용: 99를 넘긴 한계 +1마다 한계 돌파 비용에 이 배수가 한 번 더 곱해진다 (100이 1.15배, 110이 4.7배, 120이 18.8배).
+    public static let careerTranscendCostGrowth = 1.15
     /// 구단을 옮긴 뒤 이 경기 수가 지나야 다른 구단의 제안이 다시 온다.
     public static let careerOfferCooldown = 10
     /// 축구 평점의 포지션별 기준 보정. 시뮬레이션으로 맞춘다.

@@ -100,14 +100,14 @@ extension Game {
                 let play = playedFactor[id] ?? Balance.playFactorBench
                 // 선수 모드의 내 선수는 저절로는 조금만 크고, 나머지는 훈련으로 올린다.
                 let mine = isMyPlayer(id) ? Balance.careerNaturalGrowth : 1
-                Self.grow(&player, teamFactor: factor * mine, playFactor: play, focus: team.focus)
+                Self.grow(&player, teamFactor: factor * mine, playFactor: play, focus: team.focus, cap: attributeCap(player))
                 players[id] = player
             }
         }
     }
 
     /// 성장 포인트 = 기본값 × 나이 계수 × 잠재력 여유 × 훈련 계수 × 출전 계수
-    static func grow(_ player: inout Player, teamFactor: Double, playFactor: Double, focus: TrainingFocus) {
+    static func grow(_ player: inout Player, teamFactor: Double, playFactor: Double, focus: TrainingFocus, cap: Double = 99) {
         let ability = player.ability
         guard player.potential > ability else { return }
         let room = (player.potential - ability) / player.potential
@@ -135,7 +135,7 @@ extension Game {
         let scale = zip(weights, emphasis).reduce(0) { $0 + $1.0.1 * $1.1 }
         guard scale > 0 else { return }
         for (index, (key, _)) in weights.enumerated() {
-            player.attributes[key] = min(99, player.attributes[key] + points * emphasis[index] / scale)
+            player.attributes[key] = min(cap, player.attributes[key] + points * emphasis[index] / scale)
         }
     }
 

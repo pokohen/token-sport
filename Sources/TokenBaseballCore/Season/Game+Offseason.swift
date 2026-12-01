@@ -34,7 +34,7 @@ extension Game {
                         case .speed, .stamina, .fielding, .stuff:
                             player.attributes[key] = max(1, player.attributes[key] - rng.double(0.5...1.5))
                         case .eye, .control:
-                            player.attributes[key] = min(99, player.attributes[key] + rng.double(0...0.5))
+                            player.attributes[key] = max(player.attributes[key], min(attributeCap(player), player.attributes[key] + rng.double(0...0.5)))
                         default:
                             break
                         }
@@ -158,8 +158,9 @@ extension Game {
         guard player.age >= early else { return }
         let drop = player.age >= late ? rng.double(2...4) : rng.double(0.5...1.5)
         player.attributes.control = max(1, player.attributes.control - drop)
-        player.attributes.macro = min(99, player.attributes.macro + rng.double(0...0.6))
-        player.attributes.judgment = min(99, player.attributes.judgment + rng.double(0...0.6))
+        let cap = attributeCap(player)
+        player.attributes.macro = max(player.attributes.macro, min(cap, player.attributes.macro + rng.double(0...0.6)))
+        player.attributes.judgment = max(player.attributes.judgment, min(cap, player.attributes.judgment + rng.double(0...0.6)))
         if player.age >= late { player.potential = max(player.ability, player.potential - 1) }
     }
 

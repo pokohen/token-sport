@@ -90,7 +90,7 @@ extension Game {
         guard let career else { return }
         let factor = 1 + careerFormModifier
         guard factor != 1 else { return }
-        func scale(_ value: inout Double) { value = clamp(value * factor, 1, 99) }
+        func scale(_ value: inout Double) { value = clamp(value * factor, 1, Balance.careerTranscendMax) }
         var side = userIsHome ? state.home : state.away
         if let index = side.batters.firstIndex(where: { $0.playerID == career.playerID }) {
             scale(&side.batters[index].contact); scale(&side.batters[index].power); scale(&side.batters[index].eye)
@@ -109,7 +109,7 @@ extension Game {
         var mine = userIsHome ? match.home : match.away
         var theirs = userIsHome ? match.away : match.home
         if factor != 1, let index = mine.players.firstIndex(where: { $0.playerID == career.playerID }) {
-            func scale(_ value: inout Double) { value = clamp(value * factor, 1, 99) }
+            func scale(_ value: inout Double) { value = clamp(value * factor, 1, Balance.careerTranscendMax) }
             scale(&mine.players[index].shooting); scale(&mine.players[index].passing)
             scale(&mine.players[index].dribbling); scale(&mine.players[index].tackling)
             scale(&mine.players[index].speed); scale(&mine.players[index].physical); scale(&mine.players[index].keeping)
@@ -220,7 +220,8 @@ extension Game {
         let gain = min(Self.careerExtraMatchGain(rating: rating), max(0, me.potential - me.ability))
         guard gain > 0 else { return 0 }
         let before = me.ability
-        for key in careerTrainableKeys { me.attributes[key] = min(99, me.attributes[key] + gain) }
+        let cap = careerAttributeCap
+        for key in careerTrainableKeys { me.attributes[key] = min(cap, me.attributes[key] + gain) }
         players[me.id] = me
         return me.ability - before
     }

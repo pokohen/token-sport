@@ -218,7 +218,8 @@ extension Game {
 
             // 각성: MVP는 잠재력이 조금 오른다.
             if let mvp, var player = players[mvp.id] {
-                player.potential = min(99, player.potential + rng.double(3...8))
+                // 한계 초월로 99를 넘긴 잠재력은 깎지 않는다.
+                player.potential = max(player.potential, min(99, player.potential + rng.double(3...8)))
                 players[player.id] = player
             }
         }

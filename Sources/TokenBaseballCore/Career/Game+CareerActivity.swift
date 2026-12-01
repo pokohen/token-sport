@@ -112,8 +112,9 @@ extension Game {
         if let fans = career.fans {
             career.fans = fans + activity.duelFans(current: fans)
             if activity == .youthClinic, var me = players[career.playerID] {
-                me.attributes.macro = min(99, me.attributes.macro + 0.2)
-                me.attributes.judgment = min(99, me.attributes.judgment + 0.2)
+                let cap = attributeCap(me)
+                me.attributes.macro = max(me.attributes.macro, min(cap, me.attributes.macro + 0.2))
+                me.attributes.judgment = max(me.attributes.judgment, min(cap, me.attributes.judgment + 0.2))
                 players[me.id] = me
             }
             career.activityDone = true

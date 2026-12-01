@@ -31,6 +31,7 @@ extension Game {
 
     /// 경기가 끝날 때마다: 답하지 않은 제안은 사라지고, 이적 기간이면 관심이 쌓인 구단이 제안할 수 있다.
     mutating func resolveCareerMarketAfterMatch() {
+        completePendingCareerTransfer()
         guard var career, !career.retired, players[career.playerID] != nil else { return }
         var kept: [CareerOffer] = []
         var expired: [TeamID] = []
@@ -100,11 +101,33 @@ extension Game {
 
     // MARK: 제안에 답하기
 
+    /// 경기 도중에 수락해 둔 이적을 넣은 제안. 없으면 nil.
+    public var careerPendingOffer: CareerOffer? {
+        guard let career, let id = career.pendingOfferID else { return nil }
+        return career.offers.first { $0.id == id }
+    }
+
+    /// 경기 도중에 수락한 이적을 마무리한다: 경기가 끝났으니 그 구단으로 옮긴다.
+    mutating func completePendingCareerTransfer() {
+        guard let id = career?.pendingOfferID else { return }
+        career?.pendingOfferID = nil
+        guard !isMatchLive, career?.retired == false, career?.offers.contains(where: { $0.id == id }) == true else { return }
+        try? acceptCareerOffer(id)
+    }
+
     public mutating func acceptCareerOffer(_ id: Int) throws {
-        guard !isMatchLive else { throw GameError("경기가 끝난 뒤에 답할 수 있습니다.") }
         guard let career, !career.retired, let offer = career.offers.first(where: { $0.id == id }),
               let me = players[career.playerID]
         else { throw GameError("이미 사라진 제안입니다.") }
+        if let pending = careerPendingOffer {
+            throw GameError("이미 \(teams[pending.teamID].name)(으)로 옮기기로 했습니다. 경기가 끝나면 옮깁니다.")
+        }
+        // 경기 도중에 이적·입단을 수락하면, 이 경기는 지금 구단에서 마치고 끝나는 대로 옮긴다.
+        if isMatchLive, offer.kind != .renewal {
+            self.career?.pendingOfferID = id
+            post("\(teams[offer.teamID].name)의 제안을 수락했습니다. 이 경기가 끝나면 옮깁니다.")
+            return
+        }
 
         let club = teams[offer.teamID]
         if offer.kind == .renewal {
@@ -134,6 +157,7 @@ extension Game {
 
     public mutating func declineCareerOffer(_ id: Int) throws {
         guard let offer = career?.offers.first(where: { $0.id == id }) else { return }
+        if careerPendingOffer != nil { throw GameError("이미 수락한 제안이 있습니다. 경기가 끝나면 옮깁니다.") }
         guard offer.kind != .tryout else { throw GameError("입단 제안 중 하나는 골라야 합니다.") }
         career?.offers.removeAll { $0.id == id }
         if offer.kind == .transfer { coolCareerScout(offer.teamID) }
@@ -146,6 +170,7 @@ extension Game {
             throw GameError("이미 사라진 제안입니다.")
         }
         var offer = career.offers[index]
+        if careerPendingOffer != nil { throw GameError("이미 수락한 제안이 있습니다. 경기가 끝나면 옮깁니다.") }
         guard !offer.negotiated else { throw GameError("이미 한 번 요구했습니다.") }
         offer.negotiated = true
         let name = teams[offer.teamID].name

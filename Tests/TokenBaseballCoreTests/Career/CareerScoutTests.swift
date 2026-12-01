@@ -115,23 +115,19 @@ import Testing
         #expect(game.careerScouts.isEmpty && game.careerScoutVisitor == nil)
     }
 
-    @Test func 이미_주전이면_같은_리그_구단은_지켜보지_않는다() throws {
+    @Test func 윗_리그는_두_리그_위까지만_지켜본다() throws {
         var game = TestCareer.make(.shortstop, seed: 72)
         let id = try #require(game.career?.playerID)
-        let same = try #require(game.teams(in: .citizenAmateur).first { $0.id != game.userTeamID }).id
-        // 벤치 선수: 같은 리그에서 주전으로 쓸 구단은 지켜볼 수 있다.
         for (key, _) in Attributes.weights(for: .shortstop) { game.players[id]?.attributes[key] = 60 }
         #expect(game.careerRole(on: game.userTeamID) == .starter)
-        #expect(!game.careerScoutEligible(same))
         #expect(!game.careerScoutEligible(game.userTeamID))
         // 두 리그 위(4부)까지는 지켜보고, 세 리그 위(3부)는 지켜보지 않는다.
         let twoUp = try #require(game.teams(in: .citizenPro).first { game.careerRole(on: $0.id) != .prospect }).id
         #expect(game.careerScoutEligible(twoUp))
         #expect(game.teams(in: .amateur).allSatisfy { !game.careerScoutEligible($0.id) })
         #expect(game.teams(in: .pro).allSatisfy { !game.careerScoutEligible($0.id) })
-        // 계약이 끝났으면 주전이어도 같은 리그 구단이 데려갈 수 있다.
+        // 계약이 끝났으면 제안의 문턱이 낮아진다.
         game.players[id]?.contract.seasonsLeft = 0
-        #expect(game.careerScoutEligible(same))
         #expect(game.careerScoutOfferThreshold == Balance.careerScoutOfferInterestExpired)
     }
 
@@ -193,10 +189,12 @@ import Testing
         for (key, _) in Attributes.weights(for: .shortstop) { game.players[id]?.attributes[key] = level }
         game.players[id]?.potential = 90
         game.career?.fame = 100
-        let notStarter = sorted.filter { game.careerRole(on: $0.id) != .starter && game.careerScoutEligible($0.id) }
-        try #require(notStarter.count >= 3)
+        // 자리(다섯 구단)를 "가면 주전이 아닌" 구단으로 채운다. 5부만으로 모자라면 다른 리그 구단도 넣는다.
+        let others = game.teams.filter { $0.tier != .citizenSemiPro }
+        let notStarter = (sorted + others).filter { game.careerRole(on: $0.id) != .starter && game.careerScoutEligible($0.id) }
+        try #require(notStarter.count >= Balance.careerScoutMax)
         #expect(sorted.contains { game.careerRole(on: $0.id) == .starter })
-        game.career?.scouts = notStarter.prefix(3).enumerated().map { index, team in
+        game.career?.scouts = notStarter.prefix(Balance.careerScoutMax).enumerated().map { index, team in
             CareerScout(teamID: team.id, interest: Double(30 + index * 10))
         }
         game.career?.fame = 100

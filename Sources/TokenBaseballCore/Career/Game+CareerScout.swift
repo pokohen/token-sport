@@ -43,17 +43,12 @@ extension Game {
 
     /// 그 구단이 나를 데려갈 만한지.
     /// - 윗 리그 구단 (두 리그 위까지): 가면 주전이나 주전 경쟁이거나, 유망주로 볼 만큼 어리고 능력이 닿는다.
-    /// - 같은 리그 구단: 지금 구단에서 주전이 아닌데 그 구단에 가면 주전이나 주전 경쟁일 때만 (벤치에 묶인 선수의 출구).
-    ///   이미 주전인 선수를 같은 리그의 다른 구단이 데려가려 하지는 않는다.
+    /// - 같은 리그 구단: 그 구단에 가면 주전이나 주전 경쟁일 때. 지금 구단에서 주전이어도 지켜본다.
     func careerScoutEligible(_ team: TeamID) -> Bool {
         guard let career, let me = players[career.playerID], let myTeam = me.teamID, team != myTeam else { return false }
         let myTier = teams[myTeam].tier, theirs = teams[team].tier
         let role = careerRole(on: team)
-        if theirs == myTier {
-            // 계약이 끝난 선수는 지금 주전이어도 데려갈 수 있다 (재계약을 못 받은 선수의 출구).
-            let available = careerRole(on: myTeam) != .starter || me.contract.seasonsLeft <= 0
-            return role != .prospect && available
-        }
+        if theirs == myTier { return role != .prospect }
         // 위로는 두 리그까지만 본다. 6부 선수를 1부 구단이 지켜보지는 않는다. 1부 선수는 1부 구단만 본다.
         let gap = myTier.rawValue - theirs.rawValue
         guard (1...Balance.careerScoutTierReach).contains(gap) else { return false }
