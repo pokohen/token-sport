@@ -118,7 +118,7 @@ extension Game {
             let room = max(1, (me.potential - me.ability) / careerTrainingStep)
             gain = min(gain * min(Balance.careerCriticalMultiplier, room), careerAttributeCap - me.attributes[key])
         }
-        me.attributes[key] = min(careerAttributeCap, me.attributes[key] + gain)
+        me.attributes[key] = max(me.attributes[key], min(careerAttributeCap, me.attributes[key] + gain))
         players[me.id] = me
         career.sessionsLeft -= 1
         career.trainingCount += 1

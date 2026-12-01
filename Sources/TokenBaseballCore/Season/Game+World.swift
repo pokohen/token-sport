@@ -135,7 +135,8 @@ extension Game {
         let scale = zip(weights, emphasis).reduce(0) { $0 + $1.0.1 * $1.1 }
         guard scale > 0 else { return }
         for (index, (key, _)) in weights.enumerated() {
-            player.attributes[key] = min(cap, player.attributes[key] + points * emphasis[index] / scale)
+            // 잠재력이 줄어 천장이 내려갔어도, 자라는 중에 이미 있던 값을 깎지는 않는다.
+            player.attributes[key] = max(player.attributes[key], min(cap, player.attributes[key] + points * emphasis[index] / scale))
         }
     }
 

@@ -221,7 +221,7 @@ extension Game {
         guard gain > 0 else { return 0 }
         let before = me.ability
         let cap = careerAttributeCap
-        for key in careerTrainableKeys { me.attributes[key] = min(cap, me.attributes[key] + gain) }
+        for key in careerTrainableKeys { me.attributes[key] = max(me.attributes[key], min(cap, me.attributes[key] + gain)) }
         players[me.id] = me
         return me.ability - before
     }
