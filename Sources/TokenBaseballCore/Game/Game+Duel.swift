@@ -28,7 +28,7 @@ extension Game {
         var duel = DuelPlayer(player, style: career.duelStyle ?? .balanced)
         let factor = 1 + careerFormModifier
         if factor != 1 {
-            for key in DuelSkills.keys { duel.skills[keyPath: key] = clamp(duel.skills[keyPath: key] * factor, 1, 99) }
+            for key in DuelSkills.keys { duel.skills[keyPath: key] = clamp(duel.skills[keyPath: key] * factor, 1, Balance.careerTranscendMax) }
         }
         return duel
     }

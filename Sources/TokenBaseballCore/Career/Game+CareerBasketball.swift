@@ -52,7 +52,7 @@ extension Game {
         if style != .balanced { side.players[index].style = style }
         let factor = 1 + careerFormModifier
         if factor != 1 {
-            func scale(_ value: inout Double) { value = clamp(value * factor, 1, 99) }
+            func scale(_ value: inout Double) { value = clamp(value * factor, 1, Balance.careerTranscendMax) }
             scale(&side.players[index].shooting); scale(&side.players[index].three)
             scale(&side.players[index].passing); scale(&side.players[index].dribbling)
             scale(&side.players[index].defense); scale(&side.players[index].rebounding)

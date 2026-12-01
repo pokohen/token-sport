@@ -155,6 +155,8 @@ import Testing
         var game = TestCareer.make(.center, seed: 41)
         let id = try #require(game.career?.playerID)
         var auto = CareerAuto()
+        // 리그를 압도한 채로 시즌을 마치게, 이적 제안은 받지 않는다 (스카우트가 많아 윗 리그로 금방 옮겨 간다).
+        auto.acceptsTransfers = false
         // 리그를 압도하는 타자로 만든다.
         for key in [Attributes.Key.contact, .power, .eye] { game.players[id]?.attributes[key] = 95 }
         game.players[id]?.potential = 99

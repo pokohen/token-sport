@@ -22,10 +22,15 @@ struct CareerTrainingTab: View {
                     Text(trainingNote(career, me)).note().fixedSize(horizontal: false, vertical: true)
                 }
 
-                Card(String(localized: "한계 돌파 훈련")) {
-                    Text("큰 포인트를 들여 능력의 한계를 조금 넓힙니다. 능력치가 더 오르지 않을 때 씁니다. 훈련 횟수를 한 번 씁니다.").note()
+                Card(game.careerTranscending ? String(localized: "한계 초월 훈련") : String(localized: "한계 돌파 훈련")) {
+                    if game.careerTranscending {
+                        Text("잠재력이 99에 닿았습니다. 더 큰 포인트를 들여 잠재력과 능력치의 천장을 함께 높입니다 (최대 \(Int(Balance.careerTranscendMax))). 올릴수록 비싸집니다. 훈련 횟수를 한 번 씁니다.").note()
+                        KeyValueRow(key: String(localized: "능력치 천장"), value: "\(Int(game.careerAttributeCap))")
+                    } else {
+                        Text("큰 포인트를 들여 능력의 한계를 조금 넓힙니다. 능력치가 더 오르지 않을 때 씁니다. 훈련 횟수를 한 번 씁니다.").note()
+                    }
                     HStack {
-                        Text("한계 +1").font(.callout)
+                        Text(game.careerTranscending ? String(localized: "천장 +1") : String(localized: "한계 +1")).font(.callout)
                         Spacer()
                         Button("\(Format.tokens(game.careerBreakthroughCost)) P") {
                             model.perform { try $0.breakThroughCareer() }
@@ -57,7 +62,7 @@ struct CareerTrainingTab: View {
                 Text("\(label(key)) \(String(format: "%.2f", value))").note()
             }
             .frame(width: 118, alignment: .leading)
-            Bar(fraction: value / 99, color: .accentColor)
+            Bar(fraction: value / game.careerAttributeCap, color: .accentColor)
             // 버튼 너비를 맞춰 둔다. 글자 수에 따라 버튼이 달라지면 막대의 오른쪽 끝이 줄마다 어긋난다.
             Button {
                 model.perform { try $0.trainCareer(key) }

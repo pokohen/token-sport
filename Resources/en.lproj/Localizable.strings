@@ -969,6 +969,12 @@
 "훈련 포인트 %@ P" = "Training points %@ P";
 "훈련소" = "Training ground";
 "휴먼" = "Human";
+"한계 초월 훈련" = "Transcendence training";
+"잠재력이 99에 닿았습니다. 더 큰 포인트를 들여 잠재력과 능력치의 천장을 함께 높입니다 (최대 %lld). 올릴수록 비싸집니다. 훈련 횟수를 한 번 씁니다." = "Your potential has reached 99. Spend even more points to raise both your potential and your attribute ceiling (up to %lld). Each step costs more. Uses one training session.";
+"능력치 천장" = "Attribute ceiling";
+"천장 +1" = "Ceiling +1";
+"수락했습니다. 이 경기가 끝나면 옮깁니다." = "Accepted. You'll move when this match ends.";
+"경기 중에 수락하면 이 경기를 마친 뒤에 옮깁니다." = "If you accept during a match, you'll move once it ends.";
 "%lld세부터는 한계를 넓힐 수 없습니다." = "Your limit can't be raised from age %lld.";
 "3부 이상에서 할 수 있습니다." = "Available from Tier 3 up.";
 "FA 선수가 아닙니다." = "Not a free agent.";
@@ -976,7 +982,6 @@
 "경기 기회가 남아 있습니다." = "You still have match chances left.";
 "경기 중에는 방출할 수 없습니다." = "You can't release players during a match.";
 "경기 중에는 선수를 보낼 수 없습니다." = "You can't transfer players during a match.";
-"경기가 끝난 뒤에 답할 수 있습니다." = "You can answer after the match.";
 "경기가 끝난 뒤에 은퇴할 수 있습니다." = "You can retire after the match.";
 "경기를 시작할 수 없습니다." = "The match can't be started.";
 "계약 마지막 시즌인 선수만 재계약할 수 있습니다." = "Only players in the last season of their contract can be renewed.";
@@ -1056,3 +1061,6 @@
 "협상 기간이 끝났습니다. 선수의 역제안을 받아들일지만 정할 수 있습니다." = "The negotiation period is over. You can only accept or decline the player's counter-offer.";
 "후보를 찾을 수 없습니다." = "Candidate not found.";
 "훈련 포인트가 모자랍니다. %@가 필요합니다." = "Not enough training points. %@ needed.";
+"이미 %@(으)로 옮기기로 했습니다. 경기가 끝나면 옮깁니다." = "You've already agreed to join %@. You'll move when the match ends.";
+"이미 수락한 제안이 있습니다. 경기가 끝나면 옮깁니다." = "You've already accepted an offer. You'll move when the match ends.";
+"이미 최고치입니다. 한계 초월로 천장을 높일 수 있습니다." = "Already at the maximum. Transcendence training can raise the ceiling.";

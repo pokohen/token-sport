@@ -230,6 +230,8 @@ public struct Career: Codable, Equatable, Sendable {
     var nextOfferID = 1
     /// 이번 이적 기간에 이적을 요청했는지.
     public var transferRequested = false
+    /// 경기 도중에 수락한 이적·입단 제안. 경기가 끝나면 그 구단으로 옮긴다. (예전 저장 파일에는 없다.)
+    public var pendingOfferID: Int?
     /// 무소속: 입단 제안 중 하나를 골라야 경기를 할 수 있다.
     public var isFreeAgent = false
     public var retired = false

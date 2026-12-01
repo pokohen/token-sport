@@ -19,7 +19,22 @@ extension Game {
         else { return 0 }
         // 한계까지 남은 만큼만 오른다 (마지막 훈련은 덜 오를 수 있다).
         let step = min(careerTrainingStep, max(0, me.potential - me.ability))
-        return min(step / weight, 99 - me.attributes[key])
+        return max(0, min(step / weight, careerAttributeCap - me.attributes[key]))
+    }
+
+    /// 내 선수의 세부 능력치 천장. 보통 99이고, 한계 초월로 잠재력을 99 넘게 올리면 그만큼 (최대 120) 올라간다.
+    public var careerAttributeCap: Double {
+        guard let me = myPlayer else { return 99 }
+        return Self.careerAttributeCap(potential: me.potential)
+    }
+
+    static func careerAttributeCap(potential: Double) -> Double {
+        clamp(potential, 99, Balance.careerTranscendMax)
+    }
+
+    /// 그 선수의 세부 능력치 천장: 선수 모드의 내 선수는 `careerAttributeCap`, 다른 선수는 99.
+    func attributeCap(_ player: Player) -> Double {
+        player.id == career?.playerID ? Self.careerAttributeCap(potential: player.potential) : 99
     }
 
     /// 지금 리그에서 훈련 한 번에 오르는 능력(CA). 윗 리그일수록 크다. 무소속이면 마지막 구단의 리그를 따른다.
@@ -71,7 +86,11 @@ extension Game {
             return String(localized: "\(Balance.careerTrainingAgeLimit(me.position))세부터는 훈련으로 능력치를 올릴 수 없습니다.")
         }
         if careerSessionsExhausted { return String(localized: "다음 경기를 치르면 다시 훈련할 수 있습니다.") }
-        if me.attributes[key] >= 99 { return String(localized: "이미 최고치입니다.") }
+        if me.attributes[key] >= careerAttributeCap - 0.001 {
+            return me.potential >= 99 && me.potential < Balance.careerTranscendMax
+                ? String(localized: "이미 최고치입니다. 한계 초월로 천장을 높일 수 있습니다.")
+                : String(localized: "이미 최고치입니다.")
+        }
         if me.potential - me.ability < 0.01 {
             return String(localized: "한계에 닿았습니다. 지금은 더 오르지 않습니다.")
         }
@@ -95,11 +114,11 @@ extension Game {
         let critical = forced ?? rng.chance(Balance.careerCriticalChance)
         var gain = careerTrainingGain(key)
         if critical {
-            // 세 배까지. 다만 한계(잠재력)와 최고치 99는 넘지 않는다.
+            // 세 배까지. 다만 한계(잠재력)와 능력치의 천장은 넘지 않는다.
             let room = max(1, (me.potential - me.ability) / careerTrainingStep)
-            gain = min(gain * min(Balance.careerCriticalMultiplier, room), 99 - me.attributes[key])
+            gain = min(gain * min(Balance.careerCriticalMultiplier, room), careerAttributeCap - me.attributes[key])
         }
-        me.attributes[key] = min(99, me.attributes[key] + gain)
+        me.attributes[key] = max(me.attributes[key], min(careerAttributeCap, me.attributes[key] + gain))
         players[me.id] = me
         career.sessionsLeft -= 1
         career.trainingCount += 1
@@ -116,9 +135,17 @@ extension Game {
     }
 
     /// 한계 돌파 훈련에 드는 훈련 포인트. 추가 훈련이면 더 든다.
+    /// 한계 초월(잠재력 99 이상)은 99를 넘긴 한계 하나마다 `careerTranscendCostGrowth`배씩 더 비싸다.
     public var careerBreakthroughCost: Int {
-        price(Int((Double(Balance.careerBreakthroughCost) * careerSessionCostMultiplier).rounded()))
+        var cost = Double(Balance.careerBreakthroughCost) * careerSessionCostMultiplier
+        if let me = myPlayer, me.potential >= 99 {
+            cost *= pow(Balance.careerTranscendCostGrowth, (me.potential - 99).rounded(.down) + 1)
+        }
+        return price(Int(cost.rounded()))
     }
+
+    /// 잠재력이 99에 닿아, 한계 돌파 훈련이 "한계 초월"(99 넘게 올리기)이 됐는지.
+    public var careerTranscending: Bool { (myPlayer?.potential ?? 0) >= 99 }
 
     public var careerBreakthroughBlockedReason: String? {
         guard let career, !career.retired, let me = players[career.playerID] else { return String(localized: "선수가 없습니다.") }
@@ -126,16 +153,18 @@ extension Game {
             return String(localized: "\(Balance.careerTrainingAgeLimit(me.position))세부터는 한계를 넓힐 수 없습니다.")
         }
         if careerSessionsExhausted { return String(localized: "다음 경기를 치르면 다시 훈련할 수 있습니다.") }
-        if me.potential >= 99 { return String(localized: "더 넓힐 한계가 없습니다.") }
+        if me.potential >= Balance.careerTranscendMax { return String(localized: "더 넓힐 한계가 없습니다.") }
         return insufficientFundsReason(careerBreakthroughCost)
     }
 
     /// 한계 돌파 훈련: 큰 포인트를 들여 잠재력(능력의 한계)을 +1 넓힌다. 훈련 횟수를 한 번 쓴다.
+    /// 잠재력이 99에 닿은 뒤에는 한계 초월이 되어 잠재력과 능력치의 천장이 함께 오른다 (최대 120).
     public mutating func breakThroughCareer() throws {
         if let reason = careerBreakthroughBlockedReason { throw GameError(reason) }
         guard var career, var me = players[career.playerID] else { return }
         funds.spend(careerBreakthroughCost, .training)
-        me.potential = min(99, me.potential + 1)
+        let ceiling = me.potential >= 99 ? Balance.careerTranscendMax : 99
+        me.potential = min(ceiling, me.potential + 1)
         players[me.id] = me
         career.sessionsLeft -= 1
         career.trainingCount += 1
