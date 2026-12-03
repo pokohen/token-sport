@@ -8,8 +8,8 @@ struct DuelCircuitCard: View {
 
     var body: some View {
         let fans = career.fans ?? 0
-        Card(String(localized: "개인 대회"), trailing: game.localizedDuelTitle.map { String(localized: "칭호: \($0)") }) {
-            Text("팀 리그와 상관없이 팬 수로 나갑니다. 바로 아래 대회에서 우승하면 팬이 모자라도 다음 대회 한 번은 초대받습니다.").note()
+        Card(String(localized: "개인 대회"), trailing: game.localizedDuelTitle.map { String(localized: "칭호: \($0)") },
+             info: String(localized: "팀 리그와 상관없이 팬 수로 나갑니다. 바로 아래 대회에서 우승하면 팬이 모자라도 다음 대회 한 번은 초대받습니다.")) {
             ForEach(DuelTournament.allCases.reversed(), id: \.self) { tournament in
                 let wins = (career.duelWins ?? []).indices.contains(tournament.rawValue - 1) ? career.duelWins![tournament.rawValue - 1] : 0
                 let open = game.canEnterDuel(tournament)

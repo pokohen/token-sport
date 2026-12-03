@@ -91,6 +91,7 @@ struct CareerForm: View {
         VStack(alignment: .leading, spacing: 6) {
             HStack {
                 Text("시작 포인트").font(.callout.weight(.medium))
+                InfoTip(String(localized: "포인트 하나에 그 능력치가 +\(Int(Balance.careerStartPointValue)) 오릅니다 (능력치 하나에 \(Balance.careerStartPointsPerStat)개까지). 시작 능력과 성장 한계는 타고난 재능이라 선수마다 다르게 정해지고, 입단하면 스카우트 평가로 알려 줍니다."))
                 Spacer()
                 Text("남은 포인트 \(setup.pointsLeft) / \(Balance.careerStartPoints)")
                     .font(.callout.monospacedDigit())
@@ -113,7 +114,6 @@ struct CareerForm: View {
                 }
                 .controlSize(.small)
             }
-            Text("포인트 하나에 그 능력치가 +\(Int(Balance.careerStartPointValue)) 오릅니다 (능력치 하나에 \(Balance.careerStartPointsPerStat)개까지). 시작 능력과 성장 한계는 타고난 재능이라 선수마다 다르게 정해지고, 입단하면 스카우트 평가로 알려 줍니다.").note()
         }
     }
 

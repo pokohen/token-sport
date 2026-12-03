@@ -97,6 +97,7 @@ extension FundsLedger.Category {
         case .training: String(localized: "훈련")
         case .extraMatch: String(localized: "추가 경기")
         case .skipMatch: String(localized: "결과 바로 보기")
+        case .item: String(localized: "아이템")
         }
     }
 }

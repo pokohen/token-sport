@@ -9,7 +9,8 @@ struct CareerScoutCard: View {
     var body: some View {
         let scouts = game.careerScouts
         let threshold = game.careerScoutOfferThreshold
-        Card(String(localized: "스카우트"), trailing: scouts.isEmpty ? nil : String(localized: "지켜보는 구단 \(scouts.count)/\(Balance.careerScoutMax)")) {
+        Card(String(localized: "스카우트"), trailing: scouts.isEmpty ? nil : String(localized: "지켜보는 구단 \(scouts.count)/\(Balance.careerScoutMax)"),
+             info: help(threshold)) {
             if career.isFreeAgent {
                 Text("무소속일 때는 스카우트가 오지 않습니다. 입단 제안 가운데 하나를 고르세요.").note()
             } else if scouts.isEmpty {
@@ -29,7 +30,6 @@ struct CareerScoutCard: View {
                 .font(.callout).foregroundStyle(Theme.warn)
                 .frame(maxWidth: .infinity, alignment: .leading)
             }
-            Text(help(threshold)).note().fixedSize(horizontal: false, vertical: true)
         }
         .font(.callout)
     }

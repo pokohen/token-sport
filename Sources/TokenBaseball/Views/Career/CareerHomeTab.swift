@@ -12,19 +12,19 @@ struct CareerHomeTab: View {
             if let career = game.career, let me = game.myPlayer {
                 playerCard(career, me)
                 notices(career)
-                Card(String(localized: "훈련 포인트"), trailing: String(localized: "남은 훈련 \(max(0, career.sessionsLeft))/\(Balance.careerSessionsPerMatch)")) {
+                Card(String(localized: "훈련 포인트"), trailing: String(localized: "남은 훈련 \(max(0, career.sessionsLeft))/\(Balance.careerSessionsPerMatch)"),
+                     info: String(localized: "AI 코딩에 쓴 토큰이 그대로 훈련 포인트가 됩니다. 훈련 탭에서 능력치를 올리세요.")) {
                     Text("\(Format.tokens(game.funds.balance)) P").font(.title2.bold().monospacedDigit())
                     KeyValueRow(key: String(localized: "오늘 번 포인트 (오늘 쓴 토큰)"), value: "\(Format.tokens(model.todayTokens)) P")
                     KeyValueRow(key: String(localized: "누적 포인트"), value: "\(Format.tokens(game.funds.tokenIncome)) P")
-                    Text("AI 코딩에 쓴 토큰이 그대로 훈련 포인트가 됩니다. 훈련 탭에서 능력치를 올리세요.").note()
                 }
                 if let goal = career.goal {
-                    Card(String(localized: "시즌 목표")) {
+                    Card(String(localized: "시즌 목표"),
+                         info: game.sport == .duel ? nil : String(localized: "채우면 감독 신뢰 +10, 명성 +3. 채우지 못하면 감독 신뢰 −5.")) {
                         KeyValueRow(
                             key: goal.localizedLabel,
                             value: goal.achieved.map { $0 ? String(localized: "달성") : String(localized: "실패") } ?? "\(goal.progress(of: me)) / \(goal.target)",
                             valueColor: goal.achieved == true ? Theme.win : goal.achieved == false ? Theme.loss : .primary)
-                        if game.sport != .duel { Text("채우면 감독 신뢰 +10, 명성 +3. 채우지 못하면 감독 신뢰 −5.").note() }
                     }
                 }
                 NextMatchCard(game: game, goToMatch: goToMatch)

@@ -215,3 +215,29 @@ extension CareerRecord {
         }
     }
 }
+
+extension CareerItem {
+    var localizedLabel: String {
+        switch self {
+        case .drink: String(localized: "회복 음료")
+        case .massage: String(localized: "스포츠 마사지")
+        case .conditioning: String(localized: "컨디셔닝 캠프")
+        }
+    }
+
+    var localizedDetail: String {
+        switch self {
+        case .drink: String(localized: "컨디션 한 단계 위로")
+        case .massage: String(localized: "컨디션 두 단계 위로")
+        case .conditioning: String(localized: "컨디션을 바로 최상으로")
+        }
+    }
+
+    var systemImage: String {
+        switch self {
+        case .drink: "waterbottle"
+        case .massage: "hand.raised"
+        case .conditioning: "figure.cooldown"
+        }
+    }
+}

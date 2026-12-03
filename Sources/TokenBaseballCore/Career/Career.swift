@@ -252,6 +252,8 @@ public struct Career: Codable, Equatable, Sendable {
     public var criticalCount: Int?
     /// 이번 경기 사이에 명성 활동을 했는지. (예전 저장 파일에는 없어서 Optional이다.)
     public var activityDone: Bool?
+    /// 이번 경기 사이에 컨디션 아이템을 썼는지. (예전 저장 파일에는 없다.)
+    public var itemUsed: Bool?
     /// 나를 지켜보는 스카우트들과, 다음 경기를 직접 보러 오는 스카우트의 구단. (예전 저장 파일에는 없다.)
     public var scouts: [CareerScout]?
     public var scoutVisit: TeamID?
