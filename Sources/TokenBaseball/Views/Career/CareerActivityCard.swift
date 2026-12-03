@@ -11,10 +11,10 @@ struct CareerActivityCard: View {
         let cap = Balance.careerFameCap(game.userTier)
         let duel = career.fans != nil
         return Card(duel ? String(localized: "팬 활동") : String(localized: "명성 활동"),
-                    trailing: duel ? String(localized: "팬 \(DisplayFormat.fans(career.fans ?? 0))") : String(localized: "명성 \(Int(career.fame)) / 이 리그 한도 \(Int(cap))")) {
-            Text(duel
-                ? "훈련 포인트를 들여 팬을 늘립니다. 경기 사이에 한 번 할 수 있습니다. 팬은 경기와 개인 대회로 버는 것이 가장 큽니다."
-                : "훈련 포인트를 들여 명성을 올립니다. 경기 사이에 한 번 할 수 있고, 명성이 높을수록 더 큰 구단에서 제안이 옵니다.").note()
+                    trailing: duel ? String(localized: "팬 \(DisplayFormat.fans(career.fans ?? 0))") : String(localized: "명성 \(Int(career.fame)) / 이 리그 한도 \(Int(cap))"),
+                    info: duel
+                        ? String(localized: "훈련 포인트를 들여 팬을 늘립니다. 경기 사이에 한 번 할 수 있습니다. 팬은 경기와 개인 대회로 버는 것이 가장 큽니다.")
+                        : String(localized: "훈련 포인트를 들여 명성을 올립니다. 경기 사이에 한 번 할 수 있고, 명성이 높을수록 더 큰 구단에서 제안이 옵니다.")) {
             ForEach(CareerActivity.allCases, id: \.self) { activity in
                 let blocked = game.careerActivityBlockedReason(activity)
                 HStack(spacing: 8) {

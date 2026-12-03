@@ -130,6 +130,9 @@ extension Game {
         // 선발 투수는 등판하지 않는 날에 훈련을 한 번 더 한다.
         career.sessionsLeft = Balance.careerSessionsPerMatch + (me.position == .starter && performance == nil ? 1 : 0)
         career.activityDone = nil
+        // 아이템으로 올린 컨디션은 내가 나서지 않은 날이면 다음에 나서는 경기까지 그대로 둔다.
+        let keepBoostedCondition = career.itemUsed == true && performance == nil
+        career.itemUsed = nil
         career.lastCritical = nil
         career.matchesAtClub += 1
         career.subMinute = nil
@@ -176,7 +179,7 @@ extension Game {
         }
         if kind != .friendly { lines += settleCareerRival(&career, mine: performance, rival: rival) }
         lines += updateCareerScouts(&career, me: me, performance: performance, kind: kind)
-        lines += updateCareerForm(&career, performance: performance, kind: kind)
+        lines += updateCareerForm(&career, performance: performance, kind: kind, keepCondition: keepBoostedCondition)
         self.career = career
         // 토큰으로 사서 치른 경기는 실전 경험으로 능력이 조금 오른다.
         // 내 선수가 나오지 않은 날(선발 투수가 쉬는 날, 벤치, 출장 정지)이면 다음에 나온 경기에서 받는다.

@@ -121,7 +121,10 @@ extension Game {
     }
 
     /// 경기 뒤: 기세와 연속 기록을 고치고, 다음 경기의 컨디션을 뽑는다. 알릴 것이 있으면 돌려준다.
-    mutating func updateCareerForm(_ career: inout Career, performance: CareerPerformance?, kind: MatchKind) -> [String] {
+    /// `keepCondition`: 아이템으로 올린 컨디션을 쓰지 못했으면(나서지 않은 날) 새로 뽑지 않고 이어 간다.
+    mutating func updateCareerForm(
+        _ career: inout Career, performance: CareerPerformance?, kind: MatchKind, keepCondition: Bool = false
+    ) -> [String] {
         var lines: [String] = []
         if let performance, kind != .friendly {
             let before = career.streak ?? 0
@@ -140,6 +143,10 @@ extension Game {
                     if run >= 5 { lines.append("\(careerRunLabel) \(run)경기: 개인 최고 기록") }
                 }
             }
+        }
+        if keepCondition, let kept = career.condition, kept.modifier > 0 {
+            lines.append("아이템으로 올린 컨디션(\(kept.label))은 다음에 나서는 경기까지 이어집니다.")
+            return lines
         }
         let next = CareerCondition.allCases[rng.weighted(CareerCondition.allCases.map(\.weight))]
         career.condition = next

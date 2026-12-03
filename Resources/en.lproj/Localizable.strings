@@ -1064,3 +1064,20 @@
 "이미 %@(으)로 옮기기로 했습니다. 경기가 끝나면 옮깁니다." = "You've already agreed to join %@. You'll move when the match ends.";
 "이미 수락한 제안이 있습니다. 경기가 끝나면 옮깁니다." = "You've already accepted an offer. You'll move when the match ends.";
 "이미 최고치입니다. 한계 초월로 천장을 높일 수 있습니다." = "Already at the maximum. Transcendence training can raise the ceiling.";
+
+/* Info tips and item shop */
+"설명" = "About";
+"아이템" = "Items";
+"아이템 상점" = "Item shop";
+"다음 경기 컨디션 %@" = "Next match: %@";
+"회복 음료" = "Recovery drink";
+"스포츠 마사지" = "Sports massage";
+"컨디셔닝 캠프" = "Conditioning camp";
+"컨디션 한 단계 위로" = "Condition up one level";
+"컨디션 두 단계 위로" = "Condition up two levels";
+"컨디션을 바로 최상으로" = "Condition straight to Excellent";
+"컨디션 %@ → %@" = "Condition %@ → %@";
+"컨디션이 이미 최상입니다." = "Your condition is already Excellent.";
+"진행 중인 경기가 끝난 뒤에 쓸 수 있습니다." = "You can use this after the current match ends.";
+"아이템은 경기 사이에 하나만 쓸 수 있습니다. 다음 경기를 치르면 다시 쓸 수 있습니다." = "You can use only one item between matches. You can use another after the next match.";
+"훈련 포인트로 아이템을 사서 다음 경기 컨디션을 올립니다. 컨디션 한 단계는 그 경기에서 능력 3%입니다 (최상 +6%, 최악 −6%). 경기 사이에 하나만 쓸 수 있고, 다음 경기 한 번에만 듣습니다. 내가 나서지 않는 날(선발 투수가 쉬는 날, 벤치)이면 다음에 나서는 경기까지 이어집니다. 윗 리그일수록 비쌉니다." = "Spend training points on items that raise your condition for the next match. Each condition level is worth 3% ability in that match (Excellent +6%, Terrible −6%). You can use one item between matches, and it lasts for the next match only. If you don't play that day (a starter's rest day, or the bench), it carries over to the next match you play. Items cost more in higher leagues.";

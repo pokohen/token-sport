@@ -126,24 +126,29 @@ struct CareerTab: View {
         }
     }
 
+    /// 선발 자리를 따내는 규칙. 제목 옆 ⓘ에 둔다. 야구는 없다.
+    private func startersInfo(_ me: Player, team: TeamID) -> String? {
+        switch me.position.sport {
+        case .basketball:
+            return String(localized: "\(me.position.localizedLabel) 선발은 한 명입니다. 같은 포지션에서 가장 좋은 선수를 넘어서야 선발로 나오고, 감독 신뢰가 높으면 능력이 조금 낮아도 선발입니다. 벤치에서도 감독 신뢰만큼 출전 시간을 받습니다.")
+        case .football:
+            let quota = game.formation(of: team).slots.filter { $0 == me.position }.count
+            return String(localized: "포메이션 \(game.formation(of: team).label): \(me.position.localizedLabel) 선발은 \(quota)명입니다. 감독 신뢰가 높으면 능력이 조금 낮아도 선발로 나옵니다.")
+        case .duel:
+            return String(localized: "팀 경기는 세트마다 한 명씩 나갑니다. 팀에서 가장 잘하는 선수가 에이스 결정전에 나갑니다.")
+        case .baseball:
+            return nil
+        }
+    }
+
     @ViewBuilder private func rivals(_ me: Player) -> some View {
         if let team = me.teamID {
             let sport = me.position.sport
             let byPosition = sport.groupsByPosition
             let peers = game.roster(of: team).filter { byPosition ? $0.position == me.position : $0.isPitcher == me.isPitcher }
                 .sorted { ($0.ability, -$0.id) > ($1.ability, -$1.id) }
-            Card(byPosition ? String(localized: "주전 경쟁 (\(me.position.localizedLabel))") : me.isPitcher ? String(localized: "팀 투수진") : String(localized: "팀 타선")) {
-                switch sport {
-                case .basketball:
-                    Text("\(me.position.localizedLabel) 선발은 한 명입니다. 같은 포지션에서 가장 좋은 선수를 넘어서야 선발로 나오고, 감독 신뢰가 높으면 능력이 조금 낮아도 선발입니다. 벤치에서도 감독 신뢰만큼 출전 시간을 받습니다.").note()
-                case .football:
-                    let quota = game.formation(of: team).slots.filter { $0 == me.position }.count
-                    Text("포메이션 \(game.formation(of: team).label): \(me.position.localizedLabel) 선발은 \(quota)명입니다. 감독 신뢰가 높으면 능력이 조금 낮아도 선발로 나옵니다.").note()
-                case .duel:
-                    Text("팀 경기는 세트마다 한 명씩 나갑니다. 팀에서 가장 잘하는 선수가 에이스 결정전에 나갑니다.").note()
-                case .baseball:
-                    EmptyView()
-                }
+            Card(byPosition ? String(localized: "주전 경쟁 (\(me.position.localizedLabel))") : me.isPitcher ? String(localized: "팀 투수진") : String(localized: "팀 타선"),
+                 info: startersInfo(me, team: team)) {
                 ForEach(peers) { player in
                     PlayerLine(player: player, highlighted: player.id == me.id)
                 }

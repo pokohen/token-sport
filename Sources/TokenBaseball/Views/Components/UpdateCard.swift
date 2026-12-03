@@ -77,11 +77,11 @@ struct UpdateCard: View {
                 Toggle("새 버전 자동 확인", isOn: Binding(
                     get: { UpdateChecker.isEnabled },
                     set: { model.setUpdateCheckEnabled($0) }))
+                InfoTip(String(localized: "켜 두면 앱을 켤 때와 여섯 시간마다 GitHub에 새 변경이 있는지만 묻습니다. 보내는 것은 이 앱을 빌드한 버전(커밋)뿐이고, 토큰 사용량과 게임 내용은 보내지 않습니다."))
                 Spacer()
                 Button(model.checkingUpdate ? "확인하는 중…" : "지금 확인") { model.checkForUpdate(manual: true) }
                     .disabled(model.checkingUpdate)
             }
-            Text("켜 두면 앱을 켤 때와 여섯 시간마다 GitHub에 새 변경이 있는지만 묻습니다. 보내는 것은 이 앱을 빌드한 버전(커밋)뿐이고, 토큰 사용량과 게임 내용은 보내지 않습니다.").note()
         }
         .font(.callout)
     }

@@ -25,7 +25,7 @@ struct CareerRetiredView: View {
                     Text(message).font(.callout).foregroundStyle(Theme.loss)
                 }
                 CareerHallCard(game: game, skipLatest: true)
-                Card(String(localized: "다른 모드")) { SlotSwitcher() }
+                Card(String(localized: "다른 모드"), info: String(localized: "모드마다 따로 저장됩니다. 한 번에 하나만 진행하고, 쉬는 쪽은 그동안 쓴 토큰을 받지 않으며 경기 기회도 쌓이지 않습니다.")) { SlotSwitcher() }
             }
             .padding(16)
         }

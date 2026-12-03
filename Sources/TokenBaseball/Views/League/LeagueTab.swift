@@ -17,7 +17,8 @@ struct LeagueTab: View {
             .pickerStyle(.segmented)
             .labelsHidden()
 
-            Card(shown.localizedDisplayName(for: game.sport), trailing: String(localized: "강도 범위 \(Int(Balance.strengthRange(shown).lowerBound))~\(Int(Balance.strengthRange(shown).upperBound))")) {
+            Card(shown.localizedDisplayName(for: game.sport), trailing: String(localized: "강도 범위 \(Int(Balance.strengthRange(shown).lowerBound))~\(Int(Balance.strengthRange(shown).upperBound))"),
+                 info: standingsInfo) {
                 standings
             }
             if shown == game.userTier { promotion }
@@ -33,6 +34,13 @@ struct LeagueTab: View {
         let direct = Balance.footballAutoPromotions(teams: teams)
         let up = direct == 1 ? String(localized: "1위는") : String(localized: "1~\(direct)위는")
         return String(localized: "\(up) 자동 승격, \(direct + 1)~\(direct + 4)위는 승격 플레이오프(한 팀 승격), 맨 아래 \(direct + 1)팀(\(teams - direct)~\(teams)위)은 자동 강등.")
+    }
+
+    /// 순위표 보는 법과 승강 규칙. 제목 옆 ⓘ에 둔다.
+    private var standingsInfo: String {
+        game.sport.usesEnglishPromotion
+            ? String(localized: "팀을 누르면 선수단을 볼 수 있습니다. \(footballRuleText(teams: game.rankedStandings(shown).count))")
+            : String(localized: "팀을 누르면 선수단을 볼 수 있습니다. 1위는 자동 승격, 2위와 3위는 와일드카드를 거쳐 윗 리그 9위와 승강 플레이오프, 10위는 자동 강등.")
     }
 
     private var standings: some View {
@@ -79,11 +87,6 @@ struct LeagueTab: View {
                 .buttonStyle(.plain)
                 if openTeam == team.id { TeamDetail(game: game, team: team, row: row) }
             }
-            Text(game.sport.usesEnglishPromotion
-                ? "팀을 누르면 선수단을 볼 수 있습니다. \(footballRuleText(teams: rows.count))"
-                : "팀을 누르면 선수단을 볼 수 있습니다. 1위는 자동 승격, 2위와 3위는 와일드카드를 거쳐 윗 리그 9위와 승강 플레이오프, 10위는 자동 강등.").note()
-                .fixedSize(horizontal: false, vertical: true)
-                .frame(maxWidth: .infinity, alignment: .leading)
         }
     }
 
