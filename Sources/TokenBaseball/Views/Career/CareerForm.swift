@@ -150,7 +150,7 @@ struct CareerForm: View {
         case .designated:
             String(localized: "지명타자: 매 경기 타석에 서고 수비는 하지 않습니다. 컨택·파워·선구안·주력만 훈련합니다.")
         default:
-            String(localized: "타자: 매 경기 선발로 나옵니다. 포지션은 커리어 중에 바꿀 수 없습니다.")
+            String(localized: "타자: 매 경기 선발로 나옵니다. 포지션은 시즌에 한 번 다른 타자 포지션으로 바꿀 수 있습니다.")
         }
     }
 }

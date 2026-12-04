@@ -564,7 +564,7 @@
 "타순" = "Batting order";
 "타자" = "Batter";
 "타자 %@" = "Batter %@";
-"타자: 매 경기 선발로 나옵니다. 포지션은 커리어 중에 바꿀 수 없습니다." = "Batter: starts every match. Position can't be changed during a career.";
+"타자: 매 경기 선발로 나옵니다. 포지션은 시즌에 한 번 다른 타자 포지션으로 바꿀 수 있습니다." = "Batter: starts every match. Once a season you can switch to another batting position.";
 "타자·투수 한 명의 커리어" = "A batter or pitcher's career";
 "터미널에서 아래 명령을 실행하면 새 버전으로 바뀝니다. 선수는 그대로입니다." = "Run the command below in Terminal to update. Your player stays as is.";
 "테스트 열기 %@" = "Hold tryouts %@";
@@ -1081,3 +1081,25 @@
 "진행 중인 경기가 끝난 뒤에 쓸 수 있습니다." = "You can use this after the current match ends.";
 "아이템은 경기 사이에 하나만 쓸 수 있습니다. 다음 경기를 치르면 다시 쓸 수 있습니다." = "You can use only one item between matches. You can use another after the next match.";
 "훈련 포인트로 아이템을 사서 다음 경기 컨디션을 올립니다. 컨디션 한 단계는 그 경기에서 능력 3%입니다 (최상 +6%, 최악 −6%). 경기 사이에 하나만 쓸 수 있고, 다음 경기 한 번에만 듣습니다. 내가 나서지 않는 날(선발 투수가 쉬는 날, 벤치)이면 다음에 나서는 경기까지 이어집니다. 윗 리그일수록 비쌉니다." = "Spend training points on items that raise your condition for the next match. Each condition level is worth 3% ability in that match (Excellent +6%, Terrible −6%). You can use one item between matches, and it lasts for the next match only. If you don't play that day (a starter's rest day, or the bench), it carries over to the next match you play. Items cost more in higher leagues.";
+
+/* Position change, scout dismissal, staying put */
+"포지션 변경" = "Change position";
+"능력 %@ → %@" = "Ability %@ → %@";
+"%@(으)로 바꿀까요? 능력이 %@이 되고, 이번 시즌에는 다시 바꿀 수 없습니다." = "Switch to %@? Your ability becomes %@, and you can't switch again this season.";
+"%@(으)로 바꿀까요? 능력이 %@이 되고, 감독 신뢰가 %lld 떨어집니다. 이번 시즌에는 다시 바꿀 수 없습니다." = "Switch to %@? Your ability becomes %@ and manager trust drops by %lld. You can't switch again this season.";
+"시즌에 한 번, 경기와 경기 사이에 포지션을 바꿀 수 있습니다. 세부 능력치는 그대로이고, 능력은 새 포지션에서 중요한 능력치로 다시 계산됩니다. 맞지 않는 자리로 가면 능력이 떨어집니다. 훈련할 수 있는 능력치도 새 포지션에 맞게 바뀝니다. 야구는 타자끼리, 투수끼리만 바꿀 수 있고, 축구 골키퍼는 바꿀 수 없습니다. 감독 신뢰가 %lld 떨어지고(e스포츠 제외), 시즌 목표의 종류가 달라지면 남은 경기만큼 새 목표를 받습니다." = "Once a season, between matches, you can change position. Your attributes stay the same; your ability is recalculated from the attributes that matter for the new position, so a poor fit lowers it. The attributes you can train change to match. In baseball you can only switch between batting positions or between pitching roles, and football goalkeepers can't switch. Manager trust drops by %lld (not in esports), and if your season goal type changes you get a new goal for the remaining matches.";
+"골키퍼는 다른 포지션으로 바꿀 수 없습니다." = "Goalkeepers can't change position.";
+"진행 중인 경기가 끝난 뒤에 바꿀 수 있습니다." = "You can change after the current match ends.";
+"포지션은 시즌에 한 번만 바꿀 수 있습니다. 다음 시즌에 다시 바꿀 수 있습니다." = "You can change position only once a season. You can change again next season.";
+"그 포지션으로는 바꿀 수 없습니다." = "You can't switch to that position.";
+"잔류 선언 (이적 제안 받지 않기)" = "Stay put (no transfer offers)";
+"켜 두면 다른 구단의 이적 제안이 오지 않습니다. 스카우트의 관심은 그대로 쌓여서, 끄면 그때부터 제안이 올 수 있습니다. 재계약 제안과 무소속일 때의 입단 제안은 그대로 옵니다. 켜면 해 둔 이적 요청은 거둬들입니다." = "While on, other clubs won't make transfer offers. Scout interest keeps building, so offers can come once you turn it off. Renewal offers, and signing offers while you're a free agent, still come. Turning it on withdraws any transfer request.";
+"잔류를 선언해 두었습니다. 이적 제안이 오지 않습니다." = "You've said you're staying. No transfer offers will come.";
+"잔류를 선언해 두었습니다. 먼저 이적 제안을 다시 받도록 바꾸세요." = "You've said you're staying. Turn transfer offers back on first.";
+"이 구단 스카우트를 돌려보냅니다. 이번 시즌에는 다시 지켜보지 않습니다." = "Send this club's scout away. They won't watch you again this season.";
+"%@ 스카우트 돌려보내기" = "Send away the %@ scout";
+" 가고 싶지 않은 구단은 ⓧ로 미리 돌려보낼 수 있습니다. 그 구단은 이번 시즌에는 다시 지켜보지 않습니다." = " Use ⓧ to send away a club you don't want to join. That club won't watch you again this season.";
+"%@ · 잔류 선언 중이라 제안하지 않습니다" = "%@ · no offer while you're staying put";
+"지켜보고 있지 않은 구단입니다." = "That club isn't watching you.";
+"이 구단의 제안이 와 있습니다. 제안을 거절하면 스카우트도 떠납니다." = "This club has an offer on the table. Declining it also sends the scout away.";
+"새 포지션" = "New position";

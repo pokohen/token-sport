@@ -3,6 +3,7 @@ import TokenBaseballCore
 
 /// 커리어 탭: 나를 지켜보는 구단들과 관심도. 관심도가 기준을 넘으면 이적 기간에 제안이 온다.
 struct CareerScoutCard: View {
+    @EnvironmentObject var model: AppModel
     let game: Game
     let career: Career
 
@@ -47,11 +48,20 @@ struct CareerScoutCard: View {
                 Spacer()
                 Text(change(scout.lastChange)).font(.caption.monospacedDigit())
                     .foregroundStyle(scout.lastChange > 0.5 ? Theme.win : scout.lastChange < -0.5 ? Theme.loss : .secondary)
+                Button {
+                    model.perform { try $0.dismissCareerScout(scout.teamID) }
+                } label: {
+                    Image(systemName: "xmark.circle")
+                }
+                .buttonStyle(.borderless)
+                .foregroundStyle(.secondary)
+                .help(String(localized: "이 구단 스카우트를 돌려보냅니다. 이번 시즌에는 다시 지켜보지 않습니다."))
+                .accessibilityLabel(Text("\(team.name) 스카우트 돌려보내기"))
             }
             Meter(label: String(localized: "관심도"), value: scout.interest, color: ready ? Theme.win : .accentColor)
             Text(status(scout, ready: ready, threshold: threshold)).note()
         }
-        .accessibilityElement(children: .combine)
+        .accessibilityElement(children: .contain)
     }
 
     private func change(_ value: Double) -> String {
@@ -61,6 +71,9 @@ struct CareerScoutCard: View {
 
     private func status(_ scout: CareerScout, ready: Bool, threshold: Double) -> String {
         let watched = String(localized: "지켜본 경기 \(scout.matchesWatched) · 직접 온 경기 \(scout.visits)")
+        if ready, career.refusesTransfers == true {
+            return String(localized: "\(watched) · 잔류 선언 중이라 제안하지 않습니다")
+        }
         if ready {
             return game.tradeWindowOpen
                 ? String(localized: "\(watched) · 제안을 준비하고 있습니다")
@@ -77,6 +90,7 @@ struct CareerScoutCard: View {
             text += String(localized: " 계약이 끝나서 문턱이 낮아졌습니다.")
         }
         text += String(localized: " 제안을 거절하거나 답하지 않으면 그 구단은 떠납니다. 구단을 옮기면 처음부터 다시 쌓습니다.")
+        text += String(localized: " 가고 싶지 않은 구단은 ⓧ로 미리 돌려보낼 수 있습니다. 그 구단은 이번 시즌에는 다시 지켜보지 않습니다.")
         return text
     }
 }
