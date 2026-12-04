@@ -11,6 +11,7 @@ struct CareerTab: View {
             if let career = game.career, let me = game.myPlayer {
                 if !career.offers.isEmpty { offers(career) }
                 contract(career, me)
+                CareerPositionCard(game: game, me: me)
                 CareerScoutCard(game: game, career: career)
                 CareerRivalCard(game: game, career: career, me: me)
                 CareerActivityCard(game: game, career: career)
@@ -45,7 +46,7 @@ struct CareerTab: View {
             if !career.isFreeAgent {
                 HStack {
                     Button("이적 요청") { model.perform { try $0.requestCareerTransfer() } }
-                        .disabled(!game.tradeWindowOpen || career.transferRequested)
+                        .disabled(!game.tradeWindowOpen || career.transferRequested || career.refusesTransfers == true)
                     Button(String(localized: "은퇴", table: "Actions")) { confirmRetire = true }
                         .disabled(confirmRetire || !game.canRetireCareer)
                         .help(game.careerRetireBlockedReason ?? String(localized: "은퇴하고 명예의 전당에 기록을 남깁니다"))
@@ -62,7 +63,15 @@ struct CareerTab: View {
                 if let reason = game.careerRetireBlockedReason {
                     Text("은퇴: \(reason)").note()
                 }
-                Text(career.transferRequested
+                HStack(spacing: 4) {
+                    Toggle("잔류 선언 (이적 제안 받지 않기)", isOn: Binding(
+                        get: { career.refusesTransfers == true },
+                        set: { on in model.perform { $0.setCareerRefusesTransfers(on) } }))
+                    InfoTip(String(localized: "켜 두면 다른 구단의 이적 제안이 오지 않습니다. 스카우트의 관심은 그대로 쌓여서, 끄면 그때부터 제안이 올 수 있습니다. 재계약 제안과 무소속일 때의 입단 제안은 그대로 옵니다. 켜면 해 둔 이적 요청은 거둬들입니다."))
+                }
+                Text(career.refusesTransfers == true
+                    ? "잔류를 선언해 두었습니다. 이적 제안이 오지 않습니다."
+                    : career.transferRequested
                     ? "이적을 요청해 두었습니다. 이적 기간 동안 스카우트가 더 잘 오고, 더 낮은 관심도에서도 제안합니다."
                     : game.tradeWindowOpen
                     ? (career.fans != nil

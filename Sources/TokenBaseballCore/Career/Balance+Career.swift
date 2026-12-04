@@ -71,6 +71,8 @@ extension Balance {
     public static let careerScoutVisitMultiplier = 2.0
     /// 이적을 요청하면 모든 스카우트의 관심도가 이만큼 오른다.
     public static let careerScoutRequestBoost = 10.0
+    /// 포지션을 바꾸면 감독이 새 자리에서 다시 지켜본다: 감독 신뢰가 이만큼 떨어진다.
+    public static let careerPositionChangeTrust = 5.0
     /// 새 시즌에 남는 관심도의 비율.
     public static let careerScoutSeasonKeep = 0.85
 

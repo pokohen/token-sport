@@ -254,6 +254,12 @@ public struct Career: Codable, Equatable, Sendable {
     public var activityDone: Bool?
     /// 이번 경기 사이에 컨디션 아이템을 썼는지. (예전 저장 파일에는 없다.)
     public var itemUsed: Bool?
+    /// 마지막으로 포지션을 바꾼 시즌. 포지션은 시즌에 한 번 바꿀 수 있다. (예전 저장 파일에는 없다.)
+    public var positionChangedSeason: Int?
+    /// 이번 시즌에 스카우트를 돌려보낸 구단. 시즌이 끝날 때까지 다시 지켜보지 않는다. (예전 저장 파일에는 없다.)
+    public var declinedClubs: [TeamID]?
+    /// 이적 제안을 받지 않는다 (잔류 선언). 재계약·입단 제안은 그대로 온다. (예전 저장 파일에는 없다.)
+    public var refusesTransfers: Bool?
     /// 나를 지켜보는 스카우트들과, 다음 경기를 직접 보러 오는 스카우트의 구단. (예전 저장 파일에는 없다.)
     public var scouts: [CareerScout]?
     public var scoutVisit: TeamID?

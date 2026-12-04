@@ -131,7 +131,7 @@ extension Game {
             if career.transferRequested { chance += 0.3 }
             if me.contract.seasonsLeft <= 0 { chance += 0.4 }
             if rng.chance(min(0.9, chance)) {
-                let watching = Set(scouts.map(\.teamID))
+                let watching = Set(scouts.map(\.teamID)).union(career.declinedClubs ?? [])
                 let candidates = teams.map(\.id).filter {
                     !watching.contains($0) && careerScoutEligible($0) && (!full || careerRole(on: $0) == .starter)
                 }
@@ -185,6 +185,8 @@ extension Game {
 
     /// 새 시즌: 리그가 달라져 더는 데려갈 수 없는 구단은 떠나고, 남은 관심은 조금 식는다.
     mutating func refreshCareerScoutsForSeason() {
+        // 지난 시즌에 돌려보낸 구단도 새 시즌에는 다시 지켜볼 수 있다.
+        career?.declinedClubs = nil
         guard var scouts = career?.scouts else { return }
         scouts.removeAll { !careerScoutEligible($0.teamID) }
         for index in scouts.indices {
@@ -193,6 +195,38 @@ extension Game {
         }
         career?.scouts = scouts.isEmpty ? nil : scouts
         if let visit = career?.scoutVisit, !scouts.contains(where: { $0.teamID == visit }) { career?.scoutVisit = nil }
+    }
+
+    // MARK: 내가 정하는 것
+
+    /// 지켜보는 구단의 스카우트를 돌려보낸다: 그 구단은 이번 시즌이 끝날 때까지 다시 지켜보지 않는다.
+    /// 자리가 비어 다른 구단이 지켜볼 수 있다. 감독 신뢰나 명성은 바뀌지 않는다.
+    public mutating func dismissCareerScout(_ team: TeamID) throws {
+        guard let career, !career.retired else { throw GameError(String(localized: "선수가 없습니다.")) }
+        guard career.scouts?.contains(where: { $0.teamID == team }) == true else {
+            throw GameError(String(localized: "지켜보고 있지 않은 구단입니다."))
+        }
+        if career.offers.contains(where: { $0.kind == .transfer && $0.teamID == team }) {
+            throw GameError(String(localized: "이 구단의 제안이 와 있습니다. 제안을 거절하면 스카우트도 떠납니다."))
+        }
+        coolCareerScout(team)
+        var declined = self.career?.declinedClubs ?? []
+        if !declined.contains(team) { declined.append(team) }
+        self.career?.declinedClubs = declined
+        post("\(teams[team].name) 스카우트에게 관심이 없다고 전했습니다. 이번 시즌에는 다시 지켜보지 않습니다.")
+    }
+
+    /// 이적 제안을 받지 않는다(잔류 선언) / 다시 받는다. 스카우트의 관심은 그대로 쌓이고, 재계약·입단 제안은 그대로 온다.
+    /// 켜면 이적 요청은 거둬들인다 (떨어진 감독 신뢰는 돌아오지 않는다).
+    public mutating func setCareerRefusesTransfers(_ on: Bool) {
+        guard var career, !career.retired else { return }
+        guard (career.refusesTransfers == true) != on else { return }
+        career.refusesTransfers = on ? true : nil
+        if on, career.transferRequested { career.transferRequested = false }
+        self.career = career
+        post(on
+            ? "잔류를 선언했습니다. 다시 받기 전까지 다른 구단의 이적 제안이 오지 않습니다."
+            : "이적 제안을 다시 받습니다.")
     }
 
     /// 화면 확인용: 스카우트 몇 명을 붙인다.

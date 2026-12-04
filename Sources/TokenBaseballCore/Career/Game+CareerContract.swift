@@ -50,7 +50,7 @@ extension Game {
         self.career = career
         for team in expired { coolCareerScout(team) }
 
-        guard !career.isFreeAgent, tradeWindowOpen else { return }
+        guard !career.isFreeAgent, tradeWindowOpen, career.refusesTransfers != true else { return }
         // 마지막 친선 경기 뒤에는 곧바로 새 시즌이라 답할 틈이 없다.
         if phase == .offseason, friendliesPlayed >= Balance.friendliesPerOffseason { return }
         guard career.matchesAtClub >= Balance.careerOfferCooldown,
@@ -193,6 +193,7 @@ extension Game {
         guard let career, !career.retired, !career.isFreeAgent else { throw GameError(String(localized: "지금은 요청할 수 없습니다.")) }
         guard tradeWindowOpen else { throw GameError(String(localized: "이적 기간이 아닙니다.")) }
         guard !career.transferRequested else { throw GameError(String(localized: "이번 이적 기간에 이미 요청했습니다.")) }
+        guard career.refusesTransfers != true else { throw GameError(String(localized: "잔류를 선언해 두었습니다. 먼저 이적 제안을 다시 받도록 바꾸세요.")) }
         self.career?.transferRequested = true
         if career.fans == nil { self.career?.trust = max(0, career.trust - 10) }
         // 소문이 돈다: 지켜보던 구단들의 관심이 오르고, 제안의 문턱이 낮아지고, 새 스카우트가 더 잘 온다.
