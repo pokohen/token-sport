@@ -249,4 +249,37 @@ extension Balance {
         case .pro: 100
         }
     }
+
+    // MARK: 연봉 지갑과 부상
+
+    /// 연봉으로 사는 것의 값: 내 연봉의 한 경기 몫에 곱하는 수. 한 시즌은 36경기다.
+    /// 시즌 스태프는 한 시즌 연봉의 6분의 1쯤, 장비는 단계마다 비싸진다.
+    public static let careerPhysioCost = 6.0
+    public static let careerNutritionistCost = 6.0
+    public static let careerGearCost: [Double] = [8, 16, 30]
+    public static let careerTherapyCost = 1.5
+    public static let careerRehabCost = 4.0
+    public static let careerIntensiveCost = 10.0
+    /// 값을 매길 때 한 경기 몫의 최소값 (연봉이 아주 낮아도 공짜가 되지 않게).
+    public static let careerWalletMinPay = 1_000
+    /// 팀 훈련 캠프 후원: 처음 값(한 경기 몫 ×), 두 번째는 1.5배. 시즌에 두 번까지. 동료의 세부 능력치가 한 번에 +1.5.
+    public static let careerTeamCampCost = 10.0
+    public static let careerTeamCampCostGrowth = 1.5
+    public static let careerTeamCampPerSeason = 2
+    public static let careerTeamCampBoost = 1.5
+    /// 장비 한 단계가 경기에서 주는 능력 변화.
+    public static let careerGearStep = 0.01
+
+    /// 경기에 나설 때마다 다칠 확률. 한 시즌(36경기)을 다 뛰면 0.7번쯤 다친다.
+    public static let careerInjuryChance = 0.02
+    /// 선발 투수는 나오는 경기가 적어서 한 번에 더 잘 다친다. e스포츠는 덜 다친다. 친선 경기는 절반.
+    public static let careerInjuryStarterFactor = 2.5
+    public static let careerInjuryDuelFactor = 0.5
+    public static let careerInjuryFriendlyFactor = 0.5
+    /// 전담 물리치료사가 있으면 다칠 확률에 곱한다.
+    public static let careerPhysioInjuryFactor = 0.5
+    /// 쉬어야 하는 경기 수: 경상 60%, 중상 30%, 큰 부상 10%.
+    public static let careerInjuryLight = 1...2
+    public static let careerInjuryMedium = 3...5
+    public static let careerInjurySevere = 6...10
 }

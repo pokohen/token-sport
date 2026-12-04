@@ -65,7 +65,7 @@ extension Game {
     }
 
     /// 다음 경기에서 내 능력치에 곱해지는 변화 (컨디션 + 기세).
-    public var careerFormModifier: Double { careerCondition.modifier + careerMomentum }
+    public var careerFormModifier: Double { careerCondition.modifier + careerMomentum + careerGearBonus }
 
     /// 기세를 한 줄로. 없으면 nil.
     public var careerStreakText: String? {
@@ -148,7 +148,17 @@ extension Game {
             lines.append("아이템으로 올린 컨디션(\(kept.label))은 다음에 나서는 경기까지 이어집니다.")
             return lines
         }
-        let next = CareerCondition.allCases[rng.weighted(CareerCondition.allCases.map(\.weight))]
+        // 전담 영양사가 있으면 "최악"이 나오지 않고 "나쁨"이 절반으로 준다.
+        let nutrition = careerHasStaff(.nutritionist)
+        let weights = CareerCondition.allCases.map { condition -> Double in
+            guard nutrition else { return condition.weight }
+            switch condition {
+            case .worst: return 0
+            case .poor: return condition.weight / 2
+            default: return condition.weight
+            }
+        }
+        let next = CareerCondition.allCases[rng.weighted(weights)]
         career.condition = next
         if next != .normal { lines.append("다음 경기 컨디션: \(next.label)") }
         return lines

@@ -136,6 +136,7 @@ extension Game {
         guard let career, let me = players[career.playerID], let teamID = me.teamID else { return false }
         // 출장 정지 중에는 리그 경기에 나서지 못한다.
         if kind != .friendly, (me.suspendedMatches ?? 0) > 0 { return false }
+        if careerInjured { return false }
         let team = teams[teamID]
         let quota = formation(of: teamID).slots.filter { $0 == me.position }.count
         let peers = roster(of: teamID).filter { $0.position == me.position && $0.id != me.id }
@@ -186,7 +187,7 @@ extension Game {
         }
         teams[userTeamID].lineupOverride = ids == auto.starters.map(\.id) ? [] : ids
         let banned = kind != .friendly && (me.suspendedMatches ?? 0) > 0
-        if !ids.contains(me.id), me.position != .goalkeeper, !banned {
+        if !ids.contains(me.id), me.position != .goalkeeper, !banned, !careerInjured {
             self.career?.subMinute = Balance.careerSubMinute(trust: career.trust)
         }
     }
@@ -215,7 +216,7 @@ extension Game {
     /// 다음 경기에 내 선발 투수가 나오는 차례인지.
     public var careerStartsNextMatch: Bool {
         guard let me = myPlayer, me.position == .starter, let team = me.teamID else { return false }
-        return teams[team].gamesPlayed - me.lastStartGame > Balance.starterRest(teams[team].tier)
+        return !careerInjured && teams[team].gamesPlayed - me.lastStartGame > Balance.starterRest(teams[team].tier)
     }
 
     /// 경기 전에 내 선수의 출전을 정한다.
@@ -242,6 +243,11 @@ extension Game {
         team.firstReliever = nil
         team.policy = PitchingPolicy()
         if team.starterOverride == me.id { team.starterOverride = nil }
+        // 다쳤으면 감독이 따로 넣지 않는다. 명단은 경기를 시작할 때 나를 빼고 만든다.
+        if careerInjured {
+            teams[userTeamID] = team
+            return
+        }
 
         if me.position == .starter {
             if team.gamesPlayed - me.lastStartGame > Balance.starterRest(team.tier) {

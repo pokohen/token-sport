@@ -29,6 +29,7 @@ struct NextMatchCard: View {
                     VStack(alignment: .leading) {
                         Text(next.userIsHome ? "홈 vs \(opponent.name)" : "원정 vs \(opponent.name)").font(.callout.weight(.medium))
                         Text("\(opponent.tier.localizedDisplayName(for: game.sport)) · 강도 \(Int(game.strength(of: opponent.id)))\(game.sport == .football ? " · \(game.formation(of: opponent.id).label)" : "")").note()
+                        Text("우리 팀 강도 \(Int(game.strength(of: game.userTeamID)))").note()
                     }
                     Spacer()
                     Button("경기 시작") {

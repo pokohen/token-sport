@@ -56,7 +56,8 @@ import Testing
         #expect(game.nextMatch() == nil)
         let record = try #require(game.careerHall?.last)
         #expect(record.name == "김테스트")
-        #expect(record.batting.games == Balance.roundsPerSeason)
+        // 타자는 매 경기 나온다. 다쳐서 쉰 경기만 빠진다.
+        #expect(record.batting.games <= Balance.roundsPerSeason && record.batting.games >= Balance.roundsPerSeason - 12)
         #expect(record.clubs.count >= 1)
         #expect(record.seasons == 1 && record.honor == "동네 스타")
 

@@ -27,6 +27,8 @@ import Testing
 
         game.career?.condition = .best
         game.career?.streak = 0
+        // 200경기를 뛰는 동안 다쳤을 수 있다. 다치면 경기에 나서지 않으니 지운다.
+        game.career?.injury = nil
         let me = game.myPlayer!
         try game.startMatch(now: start)
         let side = game.live!.userIsHome ? game.live!.state.home : game.live!.state.away
