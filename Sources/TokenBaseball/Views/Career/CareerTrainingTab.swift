@@ -44,7 +44,13 @@ struct CareerTrainingTab: View {
                     if let reason = game.careerBreakthroughBlockedReason { Text(reason).note() }
                 }
 
+                if let injury = game.careerInjury {
+                    CareerInjuryCard(game: game, injury: injury)
+                }
+
                 CareerShopCard(game: game)
+
+                CareerWalletCard(game: game)
 
                 Card(String(localized: "내 선수"), info: growthInfo(me)) {
                     KeyValueRow(key: String(localized: "능력"), value: "\(String(format: "%.1f", me.ability)) (\(me.grade))")

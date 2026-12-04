@@ -133,6 +133,7 @@ extension Game {
         // 아이템으로 올린 컨디션은 내가 나서지 않은 날이면 다음에 나서는 경기까지 그대로 둔다.
         let keepBoostedCondition = career.itemUsed == true && performance == nil
         career.itemUsed = nil
+        career.treatmentUsed = nil
         career.lastCritical = nil
         career.matchesAtClub += 1
         career.subMinute = nil
@@ -177,6 +178,7 @@ extension Game {
             career.earnings += pay
             lines.append("연봉 ₩\(pay.formatted())")
         }
+        lines += updateCareerInjury(&career, me: me, played: performance != nil, kind: kind)
         if kind != .friendly { lines += settleCareerRival(&career, mine: performance, rival: rival) }
         lines += updateCareerScouts(&career, me: me, performance: performance, kind: kind)
         lines += updateCareerForm(&career, performance: performance, kind: kind, keepCondition: keepBoostedCondition)

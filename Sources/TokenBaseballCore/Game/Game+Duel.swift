@@ -9,11 +9,13 @@ extension Game {
     /// 능력에 그날의 기세를 더해 세운다. 선수 모드의 내 선수가 그 안에 들지 못해도 몇 경기에 한 번은 마지막 일반 세트를 받는다.
     func duelLineup(_ team: TeamID, bestOf: Int) -> [PlayerID]? {
         guard let order = DuelLineupBuilder.build(team: teams[team], players: players) else { return nil }
-        let ranked = order.compactMap { players[$0] }
+        // 다친 내 선수는 세트에 나가지 않는다.
+        let injured = careerInjured ? career?.playerID : nil
+        let ranked = order.filter { $0 != injured }.compactMap { players[$0] }
             .sorted { ($0.ability + ($0.isHot ? 2 : 0), -$0.id) > ($1.ability + ($1.isHot ? 2 : 0), -$1.id) }
             .map(\.id)
         var lineup = Array(ranked.prefix(max(1, bestOf - 1)))
-        if let career, !career.retired, let me = players[career.playerID], me.teamID == team,
+        if let career, !career.retired, injured == nil, let me = players[career.playerID], me.teamID == team,
            !lineup.contains(me.id), lineup.count > 1,
            teams[team].gamesPlayed - me.lastStartGame >= Balance.careerDuelGuaranteedEvery {
             lineup[lineup.count - 1] = me.id

@@ -11,6 +11,11 @@ extension Game {
         career.seasonRatedGames = 0
         career.seasonRatingTotal = 0
         career.sessionsLeft = Balance.careerSessionsPerMatch
+        // 비시즌에 쉬면서 부상은 낫는다.
+        if let injury = career.injury {
+            career.injury = nil
+            post("비시즌 동안 \(injury.part.label) 부상이 나았습니다.")
+        }
         if me.teamID == nil {
             // 무소속 선수는 구단 로스터에 없어서 시즌 기록이 따로 비워지지 않는다.
             players[me.id]?.resetSeasonLines()

@@ -87,6 +87,9 @@ extension Game {
             ensurePlayable(userTeamID)
             prepareCareerLineup(kind: next.kind)
         }
+        // 다친 내 선수는 경기 명단을 만드는 동안 로스터에서 빠진다.
+        let sidelined = sidelineInjuredCareerPlayer()
+        defer { returnSidelinedCareerPlayer(at: sidelined) }
         guard canField(userTeam) else {
             switch sport {
             case .football: throw GameError(String(localized: "골키퍼 1명을 포함해 11명이 있어야 경기를 할 수 있습니다."))

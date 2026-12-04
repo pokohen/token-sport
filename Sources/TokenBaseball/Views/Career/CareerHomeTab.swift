@@ -97,6 +97,21 @@ struct CareerHomeTab: View {
                 key: game.careerStreak > 0 ? String(localized: "기세") : String(localized: "슬럼프"), value: streak + percent(game.careerMomentum),
                 valueColor: game.careerStreak > 0 ? Theme.win : Theme.loss)
         }
+        if let team = game.careerTeamStrength {
+            KeyValueRow(
+                key: String(localized: "팀 전력"),
+                value: String(localized: "\(Int(team.mine)) · 리그 평균 \(Int(team.leagueAverage)) (\(team.rank)위/\(team.teams)팀)"),
+                valueColor: team.mine >= team.leagueAverage ? Theme.win : Theme.loss)
+        }
+        if game.careerGearLevel > 0 {
+            KeyValueRow(key: String(localized: "장비"), value: String(localized: "\(game.careerGearLevel)단계") + percent(game.careerGearBonus))
+        }
+        if let injury = game.careerInjury {
+            KeyValueRow(
+                key: String(localized: "부상"),
+                value: String(localized: "\(injury.part.label) (\(injury.severityLabel)) · \(injury.matchesLeft)경기 결장"),
+                valueColor: Theme.loss)
+        }
         if (career.run ?? 0) >= 2 || (career.bestRun ?? 0) >= 3 {
             KeyValueRow(key: game.localizedCareerRunLabel, value: String(localized: "\(career.run ?? 0)경기 (최고 \(career.bestRun ?? 0)경기)"))
         }
@@ -122,6 +137,9 @@ struct CareerHomeTab: View {
 
     private func appearanceNote(_ me: Player) -> String? {
         guard game.nextMatch() != nil, !game.isMatchLive else { return nil }
+        if let injury = game.careerInjury {
+            return String(localized: "\(injury.part.label) 부상으로 \(injury.matchesLeft)경기 더 쉬어야 합니다. 훈련 탭에서 연봉으로 치료를 받을 수 있습니다.")
+        }
         if (me.suspendedMatches ?? 0) > 0 { return String(localized: "출장 정지로 다음 리그 경기에 나서지 못합니다.") }
         if let plan = game.careerFootballPlan {
             if plan.starts { return String(localized: "다음 경기에 선발로 나섭니다.") }

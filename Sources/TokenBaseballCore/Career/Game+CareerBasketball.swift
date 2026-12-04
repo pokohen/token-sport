@@ -6,7 +6,7 @@ extension Game {
 
     /// 감독이 나를 선발로 쓸지. 같은 포지션에서 가장 좋은 선수와 능력을 비교하고, 감독 신뢰만큼 보정한다 (−5 ~ +5).
     func careerBasketballStarts() -> Bool {
-        guard let career, let me = players[career.playerID], let teamID = me.teamID else { return false }
+        guard let career, let me = players[career.playerID], let teamID = me.teamID, !careerInjured else { return false }
         let best = roster(of: teamID).filter { $0.position == me.position && $0.id != me.id }.map(\.ability).max()
         guard let best else { return true }
         return me.ability + (career.trust - 50) / 10 >= best

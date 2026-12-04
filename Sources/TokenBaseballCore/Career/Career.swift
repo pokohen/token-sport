@@ -254,6 +254,20 @@ public struct Career: Codable, Equatable, Sendable {
     public var activityDone: Bool?
     /// 이번 경기 사이에 컨디션 아이템을 썼는지. (예전 저장 파일에는 없다.)
     public var itemUsed: Bool?
+    /// 연봉 지갑에서 쓴 돈의 합. 쓸 수 있는 돈은 `earnings`에서 이것을 뺀 값이다. (예전 저장 파일에는 없다.)
+    public var salarySpent: Int?
+    /// 전담 물리치료사·영양사를 쓴 시즌. 그 시즌 동안만 듣는다.
+    public var physioSeason: Int?
+    public var nutritionistSeason: Int?
+    /// 장비 단계 (0~3).
+    public var gearLevel: Int?
+    /// 팀 훈련 캠프를 후원한 시즌과 그 시즌의 횟수.
+    public var teamCampSeason: Int?
+    public var teamCampCount: Int?
+    /// 지금 입은 부상. 없으면 nil.
+    public var injury: CareerInjury?
+    /// 이번 경기 사이에 치료를 받았는지.
+    public var treatmentUsed: Bool?
     /// 마지막으로 포지션을 바꾼 시즌. 포지션은 시즌에 한 번 바꿀 수 있다. (예전 저장 파일에는 없다.)
     public var positionChangedSeason: Int?
     /// 이번 시즌에 스카우트를 돌려보낸 구단. 시즌이 끝날 때까지 다시 지켜보지 않는다. (예전 저장 파일에는 없다.)

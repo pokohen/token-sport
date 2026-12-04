@@ -137,6 +137,10 @@ extension Game {
         guard isCareer, sport == .duel, let career, !career.retired, !career.isFreeAgent else { return }
         for tournament in DuelTournament.allCases where tournament.afterRounds.contains(round) {
             guard entersDuel(tournament) else { continue }
+            if careerInjured {
+                post("부상으로 \(duelTournamentName(tournament, seed: UInt64(season * 100 + round))) 개인 대회에 나가지 못했습니다.")
+                continue
+            }
             playDuelTournament(tournament)
         }
     }

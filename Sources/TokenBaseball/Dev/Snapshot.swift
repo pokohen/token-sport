@@ -31,6 +31,7 @@ enum Snapshot {
         }
         game.generateDemoCareerOffer()
         game.generateDemoCareerScouts()
+        game.generateDemoCareerInjury()
         model.game = game
         // 설정 탭과 초기화 카드가 이 선수의 저장 칸을 보여 주게 한다.
         model.slot = SaveSlot.career(for: position.sport)
