@@ -3,7 +3,7 @@ import Foundation
 /// 종목. 구단을 만들 때 고르고, 세이브는 종목별로 따로 둔다.
 public enum Sport: String, Codable, CaseIterable, Sendable {
     case baseball, football, basketball
-    /// e스포츠 1:1 대전 (선수 모드만 있다). 아직 앱에서 고를 수 없다 (→ docs/10-esports.md).
+    /// e스포츠 1:1 대전 (선수 모드만 있다). 앱에서 고를 수 있다. 팀 배틀은 나중에 새 케이스로 더한다 (→ docs/10-esports.md).
     case duel
 
     public var label: String {
