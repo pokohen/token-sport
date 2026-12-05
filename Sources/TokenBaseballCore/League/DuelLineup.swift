@@ -1,8 +1,9 @@
 import Foundation
 
-/// e스포츠 1:1 대전 팀의 출전 순서. 팀 경기는 세트마다 한 명씩 나간다 (3전 2선승, 플레이오프 5전 3선승).
+/// e스포츠 1:1 대전 팀의 출전 순서. 실제 세트 배정은 `Game.duelLineup`이 능력에 기세를 더해 정한다:
+/// 3전 2선승은 에이스가 1세트와 에이스 결정전, 2번 선수가 2세트. 5전 3선승은 1~4번이 1~4세트, 에이스가 결정전.
 public enum DuelLineupBuilder {
-    /// 정규 시즌 한 경기에 나서는 선수 수 (세 세트, 한 명이 한 세트씩. 1 : 1이면 마지막 세트가 에이스 결정전이다).
+    /// 정규 시즌 한 경기의 세트 수 (3전 2선승. 1 : 1이면 마지막 세트가 에이스 결정전이다). 팀에 1:1 대전 선수가 이만큼은 있어야 한다.
     public static let setsPerMatch = 3
 
     /// 능력 순으로 세운 출전 순서. 맨 앞이 에이스다. 1:1 대전 선수가 세 명은 있어야 한다.
@@ -12,8 +13,8 @@ public enum DuelLineupBuilder {
         return roster.sorted { ($0.ability, -$0.id) > ($1.ability, -$1.id) }.map(\.id)
     }
 
-    /// 팀의 힘: 세트에 나설 세 명의 능력. 앞의 두 세트는 에이스가 아닌 두 명이 나가고, 에이스는 1 : 1이 될 때만
-    /// 에이스 결정전에 나간다 (→ `Game.quietDuelMatch`). 그래서 에이스가 조금 가볍다.
+    /// 팀의 힘: 능력 순 상위 세 명을 0.3 / 0.35 / 0.35로 친다 (에이스가 가장 가볍다).
+    /// 실제 세트 배정(에이스가 두 번까지 나간다)과는 다르다. 맞추는 일은 docs/10-esports.md "아직 없는 것"에 있다.
     public static func strength(team: Team, players: [PlayerID: Player]) -> Double {
         guard let order = build(team: team, players: players) else { return 0 }
         let top = order.prefix(setsPerMatch).compactMap { players[$0]?.ability }

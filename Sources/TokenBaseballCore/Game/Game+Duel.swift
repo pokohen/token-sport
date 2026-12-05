@@ -133,12 +133,8 @@ extension Game {
             summary += settle(.friendly)
             friendliesPlayed += 1
         case .cup:
-            applyDuel(state, tier: userTier, countsForStandings: false)
-            let roundName = cup?.roundName ?? ""
-            if let homeTeam = state.home.teamID {
-                recordCupTie(home: homeTeam, homeScore: state.home.sets, awayScore: state.away.sets, homeWon: state.homeWon)
-            }
-            summary += settleCareerCupTie(won: mine.sets > theirs.sets, opponent: opponent, roundName: roundName)
+            // 1:1 대전에는 컵대회가 없다 (`ensureCup`이 e스포츠를 건너뛴다). 그 자리에 개인 대회가 있다.
+            break
         }
 
         if isCareer { summary += settleCareerDuelMatch(kind: match.kind, state: state, userIsHome: userIsHome) }

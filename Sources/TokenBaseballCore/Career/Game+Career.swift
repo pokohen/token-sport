@@ -233,7 +233,7 @@ extension Game {
             prepareCareerBasketballLineup()
             return
         case .duel:
-            // 세트 배정은 선수 모드를 붙이는 단계에서 만든다 (→ docs/10-esports.md 만드는 순서 4).
+            // 세트 배정은 경기를 만들 때 `Game+Duel`의 `duelLineup`이 정한다.
             return
         case .baseball:
             break

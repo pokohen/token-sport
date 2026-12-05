@@ -23,7 +23,7 @@ public enum SaveSlot: String, CaseIterable, Sendable {
     case footballPlayer = "football-player"
     /// 농구 선수 모드. (농구는 구단 모드가 없다.)
     case basketballPlayer = "basketball-player"
-    /// e스포츠 1:1 대전 선수 모드. 아직 앱에서 고를 수 없다.
+    /// e스포츠 1:1 대전 선수 모드. 팀 배틀은 나중에 새 종목과 저장 칸(`save-esports-team.json`)으로 따로 더한다.
     case duelPlayer = "esports-duel"
 
     public var sport: Sport {
