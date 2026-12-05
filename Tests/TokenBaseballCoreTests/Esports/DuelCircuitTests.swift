@@ -84,7 +84,11 @@ import Testing
     @Test func 활동은_팬을_늘린다() throws {
         var game = TestCareer.make(.human, seed: 36)
         TestGame.addTokens(&game, 50_000_000, id: "a", at: TestGame.hours(1))
-        #expect(CareerActivity.interview.label(for: .duel) == "개인 방송")
+        #expect(CareerActivity.fanMeeting.label(for: .duel) == "개인 방송")
+        // 싼 활동일수록 팬이 적게 는다.
+        let cheap = try #require(game.careerActivityFans(.fanMeeting))
+        let middle = try #require(game.careerActivityFans(.interview))
+        #expect(cheap < middle && middle < (game.careerActivityFans(.youthClinic) ?? 0))
         let before = game.career?.fans ?? 0
         let expected = try #require(game.careerActivityFans(.youthClinic))
         let macro = try #require(game.myPlayer).attributes.macro

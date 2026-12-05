@@ -113,8 +113,19 @@ extension Game {
         career.seasonClosed = true
         for award in won {
             career.awards.append("\(season)시즌 \(award.tier.displayName(for: sport)) \(award.title)")
-            career.fame = min(100, career.fame + Balance.careerFameAward)
-            post("\(award.tier.displayName(for: sport)) \(award.title) 수상! (\(award.detail)) 명성 +\(Int(Balance.careerFameAward)).")
+            if career.fans != nil {
+                // e스포츠는 명성을 팬 수에서 계산하므로 상은 팬으로 준다 (아래에서 한 번에).
+                post("\(award.tier.displayName(for: sport)) \(award.title) 수상! (\(award.detail))")
+            } else {
+                career.fame = min(100, career.fame + Balance.careerFameAward)
+                post("\(award.tier.displayName(for: sport)) \(award.title) 수상! (\(award.detail)) 명성 +\(Int(Balance.careerFameAward)).")
+            }
+        }
+        if !won.isEmpty, let fans = career.fans {
+            // 받은 상을 모두 합쳐 지금 팬의 10%를 한 번 준다. 팬이 많을수록 덜 는다.
+            let gain = max(20, Int((Double(fans) * Balance.duelFanAwardShare * Balance.duelFanRoom(fans)).rounded()))
+            career.fans = fans + gain
+            post("수상으로 팬 +\(fansText(gain)).")
         }
         if var goal = career.goal {
             let done = goal.progress(of: me) >= goal.target

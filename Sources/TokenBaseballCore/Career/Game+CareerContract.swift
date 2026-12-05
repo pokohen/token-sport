@@ -7,6 +7,12 @@ extension Game {
     /// 그 구단에 갔을 때의 입지: 같은 포지션 선수들과 능력을 비교한다.
     public func careerRole(on team: TeamID) -> CareerRole {
         guard let me = myPlayer else { return .prospect }
+        if me.position.sport == .duel {
+            // e스포츠: 종족과 상관없이 팀 전체 출전 순서로 본다. 1~2번은 매 경기 나가고(주전),
+            // 3~4번은 플레이오프와 기세에 따라 나간다(주전 경쟁).
+            let ahead = roster(of: team).filter { $0.position.sport == .duel && $0.id != me.id && $0.ability > me.ability }.count
+            return ahead < 2 ? .starter : ahead < 4 ? .rotation : .prospect
+        }
         let peers = roster(of: team).filter { $0.position == me.position && $0.id != me.id }
             .map(\.ability).sorted(by: >)
         let slots: Int
