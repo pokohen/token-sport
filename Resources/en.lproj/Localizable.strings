@@ -1123,7 +1123,7 @@
 "%@ 부상으로 %lld경기 더 쉬어야 합니다. 훈련 탭에서 연봉으로 치료를 받을 수 있습니다." = "Out for %2$lld more matches with a %1$@ injury. You can pay for treatment from your salary in the Training tab.";
 "연봉 쓰기" = "Spend salary";
 "지갑 %@" = "Wallet %@";
-"리그 경기마다 받는 연봉이 지갑에 쌓입니다. 토큰으로 버는 훈련 포인트와는 따로 셈해서, 연봉으로는 훈련할 수 없고 훈련 포인트로는 아래 것들을 살 수 없습니다. 값은 내 연봉의 한 경기 몫에 맞춰 정해져서, 연봉이 오르면 함께 오릅니다. 물리치료사와 영양사는 그 시즌 동안만 함께하고, 장비는 한 번 사면 계속 씁니다. 팀 훈련 캠프를 후원하면 나를 뺀 동료 모두의 세부 능력치가 1.5씩 올라 팀 전력이 오릅니다. 시즌에 두 번까지이고, 두 번째는 1.5배 비쌉니다." = "The salary you're paid each league match goes into your wallet. It's kept apart from the training points you earn with tokens: salary can't buy training, and training points can't buy anything here. Prices are based on one match's worth of your salary, so they rise as your salary does. The physio and nutritionist stay for the current season; gear is yours to keep. Sponsoring a team training camp raises every teammate's attributes (not yours) by 1.5, lifting team strength. Up to twice a season; the second costs 1.5×.";
+"리그 경기마다 받는 연봉과, 시즌이 끝날 때 팬 수만큼 팔린 유니폼의 인센티브가 지갑에 쌓입니다. 토큰으로 버는 훈련 포인트와는 따로 셈해서, 연봉으로는 훈련할 수 없고 훈련 포인트로는 아래 것들을 살 수 없습니다. 값은 내 연봉의 한 경기 몫에 맞춰 정해져서, 연봉이 오르면 함께 오릅니다. 물리치료사와 영양사는 그 시즌 동안만 함께하고, 장비는 한 번 사면 계속 씁니다. 팀 훈련 캠프를 후원하면 나를 뺀 동료 모두의 세부 능력치가 1.5씩 올라 팀 전력이 오릅니다. 시즌에 두 번까지이고, 두 번째는 1.5배 비쌉니다." = "The salary you're paid each league match, plus a jersey-sales bonus at the end of each season (more fans sell more jerseys), goes into your wallet. It's kept apart from the training points you earn with tokens: salary can't buy training, and training points can't buy anything here. Prices are based on one match's worth of your salary, so they rise as your salary does. The physio and nutritionist stay for the current season; gear is yours to keep. Sponsoring a team training camp raises every teammate's attributes (not yours) by 1.5, lifting team strength. Up to twice a season; the second costs 1.5×.";
 "최고 단계" = "Top level";
 "이번 시즌 함께함" = "Hired this season";
 "부상 치료" = "Injury treatment";
@@ -1156,3 +1156,9 @@
 "팀 전력" = "Team strength";
 "%lld · 리그 평균 %lld (%lld위/%lld팀)" = "%1$lld · league avg %2$lld (#%3$lld of %4$lld)";
 "우리 팀 강도 %lld" = "Our strength %lld";
+
+/* Fans and jersey incentive */
+"유니폼 판매 (%lld시즌)" = "Jersey sales (Season %lld)";
+"%@장 · 인센티브 %@" = "%@ sold · bonus %@";
+"이번 시즌 유니폼 (예상)" = "Jersey sales this season (est.)";
+"%@장 · %@" = "%@ · %@";

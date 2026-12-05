@@ -143,6 +143,29 @@ extension Balance {
     }
     /// 세트를 이길 때마다 지금 팬의 이만큼이 더 는다 (팬이 팬을 부른다).
     public static let duelFanShare = 0.012
+    /// 야구·축구·농구: 경기에 나서 평점 기준을 넘기면 느는 팬 (리그별).
+    public static func careerFanBase(_ tier: LeagueTier) -> Int {
+        switch tier {
+        case .citizenAmateur: 3
+        case .citizenSemiPro: 8
+        case .citizenPro: 20
+        case .amateur: 60
+        case .semiPro: 180
+        case .pro: 500
+        }
+    }
+    /// 경기마다 지금 팬의 이만큼이 더 는다.
+    public static let careerFanShare = 0.004
+    public static let careerFanStarterFactor = 2.5
+    /// 팬이 1,000만 명에 가까울수록 덜 는다.
+    public static let careerFanCeiling = 10_000_000
+    public static func careerFanRoom(_ fans: Int) -> Double {
+        max(0.1, 1 - Double(fans) / Double(careerFanCeiling))
+    }
+    /// 유니폼: 팬 가운데 한 시즌에 사는 몫, 그 몫이 줄기 시작하는 팬 수, 한 장에 내가 받는 인센티브.
+    public static let careerJerseyBuyRate = 0.02
+    public static let careerJerseySaturation = 5_000_000.0
+    public static let careerJerseyRoyalty = 5_000
     /// 시즌 시상: 받은 상을 모두 합쳐 지금 팬의 이만큼을 한 번 준다.
     public static let duelFanAwardShare = 0.10
     /// 라이벌과의 맞대결에서 이기면 지금 팬의 이만큼이 는다.

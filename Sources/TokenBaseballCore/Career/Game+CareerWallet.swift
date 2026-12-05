@@ -35,10 +35,10 @@ public enum CareerTreatment: String, CaseIterable, Codable, Sendable {
 extension Game {
     // MARK: 지갑
 
-    /// 지금 쓸 수 있는 연봉: 받은 연봉의 합에서 쓴 만큼을 뺀 값.
+    /// 지금 쓸 수 있는 연봉: 받은 연봉과 유니폼 인센티브의 합에서 쓴 만큼을 뺀 값.
     public var careerCash: Int {
         guard let career else { return 0 }
-        return max(0, career.earnings - (career.salarySpent ?? 0))
+        return max(0, career.earnings + (career.incentives ?? 0) - (career.salarySpent ?? 0))
     }
 
     /// 값을 매기는 기준: 내 연봉의 한 경기 몫. 연봉이 오르면 값도 오른다.

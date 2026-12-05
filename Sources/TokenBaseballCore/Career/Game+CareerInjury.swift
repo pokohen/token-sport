@@ -116,13 +116,14 @@ extension Game {
         teams[userTeamID].roster.insert(id, at: min(index, teams[userTeamID].roster.count))
     }
 
-    /// 화면 확인용: 내 선수를 다치게 하고, 받은 연봉 몇 경기 몫과 장비 1단계를 쥐여 준다.
+    /// 화면 확인용: 내 선수를 다치게 하고, 받은 연봉 몇 경기 몫과 장비 1단계, 팬(야구·축구·농구)을 쥐여 준다.
     public mutating func generateDemoCareerInjury() {
         guard var career, let me = players[career.playerID] else { return }
         let part = CareerInjuryPart.candidates(for: me.position)[0]
         career.injury = CareerInjury(part: part, matchesLeft: 3, total: 4)
         career.earnings += me.contract.salary / 2
         career.gearLevel = max(1, career.gearLevel ?? 0)
+        if career.fans == nil { career.supporters = max(career.supporters ?? 0, 3_200) }
         self.career = career
     }
 }
