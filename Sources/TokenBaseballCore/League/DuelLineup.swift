@@ -13,12 +13,12 @@ public enum DuelLineupBuilder {
         return roster.sorted { ($0.ability, -$0.id) > ($1.ability, -$1.id) }.map(\.id)
     }
 
-    /// 팀의 힘: 능력 순 상위 세 명을 0.3 / 0.35 / 0.35로 친다 (에이스가 가장 가볍다).
-    /// 실제 세트 배정(에이스가 두 번까지 나간다)과는 다르다. 맞추는 일은 docs/10-esports.md "아직 없는 것"에 있다.
+    /// 팀의 힘: 능력 순 상위 세 명을 에이스부터 무겁게 친다 (`Balance.duelStrengthWeights`).
+    /// 에이스는 1세트와 에이스 결정전, 두 번까지 나가기 때문이다.
     public static func strength(team: Team, players: [PlayerID: Player]) -> Double {
         guard let order = build(team: team, players: players) else { return 0 }
         let top = order.prefix(setsPerMatch).compactMap { players[$0]?.ability }
-        let weights = [0.3, 0.35, 0.35]
+        let weights = Balance.duelStrengthWeights
         return zip(top, weights).reduce(0) { $0 + $1.0 * $1.1 }
     }
 }

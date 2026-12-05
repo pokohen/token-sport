@@ -44,12 +44,12 @@ public enum CareerActivity: String, CaseIterable, Codable, Sendable {
 }
 
 extension CareerActivity {
-    /// e스포츠에서의 이름: 팬 사인회 → 팬 미팅, 인터뷰 → 개인 방송, 유소년 교실 → 유망주 코칭.
+    /// e스포츠에서의 이름: 팬 사인회(가장 싼 활동) → 개인 방송, 인터뷰 → 팬 미팅, 유소년 교실 → 유망주 코칭.
     public func label(for sport: Sport) -> String {
         guard sport == .duel else { return label }
         switch self {
-        case .fanMeeting: return "팬 미팅"
-        case .interview: return "개인 방송"
+        case .fanMeeting: return "개인 방송"
+        case .interview: return "팬 미팅"
         case .youthClinic: return "유망주 코칭"
         }
     }
@@ -57,8 +57,8 @@ extension CareerActivity {
     public func detail(for sport: Sport) -> String {
         guard sport == .duel else { return detail }
         switch self {
-        case .fanMeeting: return "팬들을 만나 사인을 해 준다. 팬이 는다."
-        case .interview: return "연습 장면을 방송한다. 팬이 조금 는다."
+        case .fanMeeting: return "연습 장면을 방송한다. 팬이 조금 는다."
+        case .interview: return "팬들을 만나 사인을 해 준다. 팬이 는다."
         case .youthClinic: return "어린 선수들을 가르친다. 팬이 많이 늘고, 운영과 판단이 조금 오른다."
         }
     }
@@ -66,8 +66,8 @@ extension CareerActivity {
     /// e스포츠: 팬이 느는 양 = 기본 + 지금 팬의 몫. 경기로 버는 팬보다 작게 맞춰서 방송만으로 큰 대회 자격을 사지 못한다.
     func duelFans(current: Int) -> Int {
         let (base, share): (Double, Double) = switch self {
-        case .interview: (10, 0.003)
-        case .fanMeeting: (30, 0.006)
+        case .fanMeeting: (10, 0.003)
+        case .interview: (30, 0.006)
         case .youthClinic: (60, 0.01)
         }
         return Int((base + Double(current) * share).rounded())

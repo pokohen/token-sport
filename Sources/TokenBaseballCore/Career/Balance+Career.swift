@@ -143,6 +143,12 @@ extension Balance {
     }
     /// 세트를 이길 때마다 지금 팬의 이만큼이 더 는다 (팬이 팬을 부른다).
     public static let duelFanShare = 0.012
+    /// 시즌 시상: 받은 상을 모두 합쳐 지금 팬의 이만큼을 한 번 준다.
+    public static let duelFanAwardShare = 0.10
+    /// 라이벌과의 맞대결에서 이기면 지금 팬의 이만큼이 는다.
+    public static let duelFanRivalShare = 0.01
+    /// 팀의 힘에서 상위 세 명의 비중 (에이스, 2번, 3번).
+    public static let duelStrengthWeights = [0.4, 0.35, 0.25]
     /// 팬이 이 수에 가까울수록 덜 는다 (나라 안의 e스포츠 팬이 그쯤이다). 1,000만 명에서 느는 양이 3분의 2로 준다.
     public static let duelFanCeiling = 30_000_000
     /// 팬이 이미 많을수록 줄어드는 배수 (0.1 ~ 1).

@@ -133,12 +133,12 @@ extension CareerActivity {
         }
     }
 
-    /// e스포츠에서의 이름: 팬 사인회 → 팬 미팅, 인터뷰 → 개인 방송, 유소년 교실 → 유망주 코칭.
+    /// e스포츠에서의 이름: 팬 사인회(가장 싼 활동) → 개인 방송, 인터뷰 → 팬 미팅, 유소년 교실 → 유망주 코칭.
     func localizedLabel(for sport: Sport) -> String {
         guard sport == .duel else { return localizedLabel }
         switch self {
-        case .fanMeeting: return String(localized: "팬 미팅")
-        case .interview: return String(localized: "개인 방송")
+        case .fanMeeting: return String(localized: "개인 방송")
+        case .interview: return String(localized: "팬 미팅")
         case .youthClinic: return String(localized: "유망주 코칭")
         }
     }
@@ -146,8 +146,8 @@ extension CareerActivity {
     func localizedDetail(for sport: Sport) -> String {
         guard sport == .duel else { return localizedDetail }
         switch self {
-        case .fanMeeting: return String(localized: "팬들을 만나 사인을 해 준다. 팬이 는다.")
-        case .interview: return String(localized: "연습 장면을 방송한다. 팬이 조금 는다.")
+        case .fanMeeting: return String(localized: "연습 장면을 방송한다. 팬이 조금 는다.")
+        case .interview: return String(localized: "팬들을 만나 사인을 해 준다. 팬이 는다.")
         case .youthClinic: return String(localized: "어린 선수들을 가르친다. 팬이 많이 늘고, 운영과 판단이 조금 오른다.")
         }
     }

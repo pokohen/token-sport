@@ -15,7 +15,7 @@ import Testing
         "career-FW": "ff2209696956023d",
         "career-GK": "19cdfcb2ed66d094",
         "career-SG": "f43b6d86c924e7f1",
-        "career-PT": "7a7e26f0b944f228",
+        "career-PT": "21d9808556667ca3",
     ]
 
     /// 모든 선수, 구단, 순위, 소식, 커리어를 정해진 순서로 이어 붙여 해시한다.

@@ -200,7 +200,7 @@ extension Game {
         return "새 라이벌: \(club)의 \(pick.name) (\(pick.position.label), 능력 \(Int(pick.ability)))"
     }
 
-    /// 라이벌 구단과의 경기에서 둘 다 뛰었으면 평점으로 승부를 가린다. 이기면 명성이 조금 오른다.
+    /// 라이벌 구단과의 경기에서 둘 다 뛰었으면 평점으로 승부를 가린다. 이기면 명성이 조금 오른다 (e스포츠는 팬이 는다).
     func settleCareerRival(_ career: inout Career, mine: CareerPerformance?, rival: CareerPerformance?) -> [String] {
         guard var record = career.rival, let mine, let rival, let player = players[record.playerID] else { return [] }
         let gap = mine.rating - rival.rating
@@ -208,9 +208,16 @@ extension Game {
         let line: String
         if gap > 0.05 {
             record.wins += 1
-            let cap = Balance.careerFameCap(userTier)
-            career.fame = min(max(career.fame, cap), career.fame + Balance.careerRivalFame)
-            line = "라이벌 \(player.name)과(와)의 맞대결에서 이겼습니다 (평점 \(score))"
+            if let fans = career.fans {
+                // e스포츠: 명성은 팬 수에서 다시 계산되므로 팬으로 준다.
+                let gain = max(1, Int((Double(fans) * Balance.duelFanRivalShare * Balance.duelFanRoom(fans)).rounded()))
+                career.fans = fans + gain
+                line = "라이벌 \(player.name)과(와)의 맞대결에서 이겼습니다 (평점 \(score), 팬 +\(fansText(gain)))"
+            } else {
+                let cap = Balance.careerFameCap(userTier)
+                career.fame = min(max(career.fame, cap), career.fame + Balance.careerRivalFame)
+                line = "라이벌 \(player.name)과(와)의 맞대결에서 이겼습니다 (평점 \(score))"
+            }
         } else if gap < -0.05 {
             record.losses += 1
             line = "라이벌 \(player.name)과(와)의 맞대결에서 졌습니다 (평점 \(score))"
