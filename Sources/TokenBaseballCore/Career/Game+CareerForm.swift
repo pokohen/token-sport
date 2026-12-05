@@ -216,7 +216,8 @@ extension Game {
             } else {
                 let cap = Balance.careerFameCap(userTier)
                 career.fame = min(max(career.fame, cap), career.fame + Balance.careerRivalFame)
-                line = "라이벌 \(player.name)과(와)의 맞대결에서 이겼습니다 (평점 \(score))"
+                let gain = addCareerSupporters(&career, share: Balance.duelFanRivalShare, minimum: 5)
+                line = "라이벌 \(player.name)과(와)의 맞대결에서 이겼습니다 (평점 \(score), 팬 +\(fansText(gain)))"
             }
         } else if gap < -0.05 {
             record.losses += 1

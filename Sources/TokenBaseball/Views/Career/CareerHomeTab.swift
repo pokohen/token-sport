@@ -78,11 +78,27 @@ struct CareerHomeTab: View {
             } else {
                 Meter(label: String(localized: "감독 신뢰"), value: career.trust, color: career.trust < Balance.careerRenewalTrust ? Theme.loss : .accentColor)
                 Meter(label: String(localized: "명성"), value: career.fame, color: Theme.warn)
+                if let fans = game.careerFans { KeyValueRow(key: String(localized: "팬"), value: DisplayFormat.fans(fans)) }
             }
+            jersey(career)
             form(career)
             if let rating = career.lastRating, let line = career.lastLine {
                 KeyValueRow(key: String(localized: "지난 경기"), value: String(localized: "평점 \(String(format: "%.1f", rating)) · \(line)"))
             }
+        }
+    }
+
+    /// 유니폼 판매: 지난 시즌 실적과 이번 시즌 어림값. 시즌이 끝나면 인센티브가 연봉 지갑에 들어온다.
+    @ViewBuilder private func jersey(_ career: Career) -> some View {
+        if let last = career.lastJersey {
+            KeyValueRow(
+                key: String(localized: "유니폼 판매 (\(last.season)시즌)"),
+                value: String(localized: "\(last.units.formatted())장 · 인센티브 \(DisplayFormat.money(last.amount))"))
+        }
+        if let estimate = game.careerJerseyEstimate, estimate.units > 0, !career.seasonClosed {
+            KeyValueRow(
+                key: String(localized: "이번 시즌 유니폼 (예상)"),
+                value: String(localized: "\(estimate.units.formatted())장 · \(DisplayFormat.money(estimate.amount))"))
         }
     }
 

@@ -268,6 +268,12 @@ public struct Career: Codable, Equatable, Sendable {
     public var injury: CareerInjury?
     /// 이번 경기 사이에 치료를 받았는지.
     public var treatmentUsed: Bool?
+    /// 야구·축구·농구의 팬 수 (e스포츠는 `fans`). 예전 저장 파일에는 없어서 명성으로 어림해 시작한다.
+    public var supporters: Int?
+    /// 유니폼 판매 인센티브로 받은 돈의 합. 연봉 지갑에 더해진다.
+    public var incentives: Int?
+    /// 지난 정규 시즌이 끝날 때의 유니폼 판매.
+    public var lastJersey: CareerJerseySale?
     /// 마지막으로 포지션을 바꾼 시즌. 포지션은 시즌에 한 번 바꿀 수 있다. (예전 저장 파일에는 없다.)
     public var positionChangedSeason: Int?
     /// 이번 시즌에 스카우트를 돌려보낸 구단. 시즌이 끝날 때까지 다시 지켜보지 않는다. (예전 저장 파일에는 없다.)
