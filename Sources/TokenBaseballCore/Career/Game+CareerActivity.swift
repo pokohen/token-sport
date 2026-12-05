@@ -124,6 +124,7 @@ extension Game {
         }
         let gain = careerActivityGain(activity)
         career.fame += gain
+        addCareerSupporters(&career, Double(activity.duelFans(current: careerFans ?? 0)))
         career.trust = min(100, career.trust + activity.trust)
         career.activityDone = true
         self.career = career

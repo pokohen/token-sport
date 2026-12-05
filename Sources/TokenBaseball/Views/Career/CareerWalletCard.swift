@@ -9,7 +9,7 @@ struct CareerWalletCard: View {
     var body: some View {
         Card(String(localized: "연봉 쓰기"),
              trailing: String(localized: "지갑 \(DisplayFormat.money(game.careerCash))"),
-             info: String(localized: "리그 경기마다 받는 연봉이 지갑에 쌓입니다. 토큰으로 버는 훈련 포인트와는 따로 셈해서, 연봉으로는 훈련할 수 없고 훈련 포인트로는 아래 것들을 살 수 없습니다. 값은 내 연봉의 한 경기 몫에 맞춰 정해져서, 연봉이 오르면 함께 오릅니다. 물리치료사와 영양사는 그 시즌 동안만 함께하고, 장비는 한 번 사면 계속 씁니다. 팀 훈련 캠프를 후원하면 나를 뺀 동료 모두의 세부 능력치가 1.5씩 올라 팀 전력이 오릅니다. 시즌에 두 번까지이고, 두 번째는 1.5배 비쌉니다.")) {
+             info: String(localized: "리그 경기마다 받는 연봉과, 시즌이 끝날 때 팬 수만큼 팔린 유니폼의 인센티브가 지갑에 쌓입니다. 토큰으로 버는 훈련 포인트와는 따로 셈해서, 연봉으로는 훈련할 수 없고 훈련 포인트로는 아래 것들을 살 수 없습니다. 값은 내 연봉의 한 경기 몫에 맞춰 정해져서, 연봉이 오르면 함께 오릅니다. 물리치료사와 영양사는 그 시즌 동안만 함께하고, 장비는 한 번 사면 계속 씁니다. 팀 훈련 캠프를 후원하면 나를 뺀 동료 모두의 세부 능력치가 1.5씩 올라 팀 전력이 오릅니다. 시즌에 두 번까지이고, 두 번째는 1.5배 비쌉니다.")) {
             ForEach(CareerPurchase.allCases, id: \.self) { purchase in
                 row(purchase)
             }

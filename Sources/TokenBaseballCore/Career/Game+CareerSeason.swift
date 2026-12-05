@@ -121,6 +121,10 @@ extension Game {
                 post("\(award.tier.displayName(for: sport)) \(award.title) 수상! (\(award.detail)) 명성 +\(Int(Balance.careerFameAward)).")
             }
         }
+        if !won.isEmpty, career.fans == nil {
+            let gain = addCareerSupporters(&career, share: Balance.duelFanAwardShare, minimum: 20)
+            post("수상으로 팬 +\(fansText(gain)).")
+        }
         if !won.isEmpty, let fans = career.fans {
             // 받은 상을 모두 합쳐 지금 팬의 10%를 한 번 준다. 팬이 많을수록 덜 는다.
             let gain = max(20, Int((Double(fans) * Balance.duelFanAwardShare * Balance.duelFanRoom(fans)).rounded()))
@@ -141,12 +145,14 @@ extension Game {
             } else if done {
                 career.trust = min(100, career.trust + 10)
                 career.fame = min(100, career.fame + 3)
-                post("시즌 목표(\(goal.label))를 채웠습니다. 감독 신뢰 +10, 명성 +3.")
+                let gain = addCareerSupporters(&career, share: 0.05, minimum: 10)
+                post("시즌 목표(\(goal.label))를 채웠습니다. 감독 신뢰 +10, 명성 +3, 팬 +\(fansText(gain)).")
             } else {
                 career.trust = max(0, career.trust - 5)
                 post("시즌 목표(\(goal.label))를 채우지 못했습니다. 감독 신뢰 −5.")
             }
         }
+        payCareerJerseyIncentive(&career)
         self.career = career
         syncDuelFame()
     }
@@ -172,6 +178,7 @@ extension Game {
         career.transferRequested = false
         career.fame *= 1 - Balance.fameSeasonDecay
         if let fans = career.fans { career.fans = Int(Double(fans) * (1 - Balance.duelFanSeasonDecay)) }
+        if let supporters = career.supporters { career.supporters = Int(Double(supporters) * (1 - Balance.duelFanSeasonDecay)) }
         self.career = career
         syncDuelFame()
 

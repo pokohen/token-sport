@@ -178,6 +178,7 @@ extension Game {
             career.earnings += pay
             lines.append("연봉 ₩\(pay.formatted())")
         }
+        lines += gainCareerSupporters(&career, me: me, performance: performance, kind: kind)
         lines += updateCareerInjury(&career, me: me, played: performance != nil, kind: kind)
         if kind != .friendly { lines += settleCareerRival(&career, mine: performance, rival: rival) }
         lines += updateCareerScouts(&career, me: me, performance: performance, kind: kind)
