@@ -61,14 +61,15 @@ struct CupCard: View {
         let home = game.teams[tie.home], away = game.teams[tie.away]
         return HStack(spacing: 6) {
             if let round { Text(round).note().frame(width: 52, alignment: .leading) }
+            // 양쪽 팀 칸을 같은 너비로 나눠, 팀 이름 길이와 상관없이 점수(vs)가 늘 가운데 오게 한다.
             Text("\(home.name) (\(home.tier.rawValue)부)")
                 .fontWeight(tie.winner == tie.home ? .semibold : .regular).lineLimit(1)
-            Spacer(minLength: 4)
-            Text(score(tie)).monospacedDigit()
+                .frame(maxWidth: .infinity, alignment: .leading)
+            Text(score(tie)).monospacedDigit().lineLimit(1).fixedSize()
                 .foregroundStyle(highlightMine && tie.isPlayed ? (tie.winner == mine ? Theme.win : Theme.loss) : .primary)
-            Spacer(minLength: 4)
             Text("\(away.name) (\(away.tier.rawValue)부)")
                 .fontWeight(tie.winner == tie.away ? .semibold : .regular).lineLimit(1)
+                .frame(maxWidth: .infinity, alignment: .trailing)
         }
         .font(.caption)
     }
