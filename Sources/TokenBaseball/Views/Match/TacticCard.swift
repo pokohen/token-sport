@@ -30,7 +30,7 @@ struct TacticCard: View {
             .pickerStyle(.segmented)
             .labelsHidden()
             Text("공격적이면 슈팅 기회가 늘지만 실점 위험도 커집니다. 수비적이면 그 반대입니다.").note()
-            Text("경기 중에는 개입하지 않습니다. 선발 11명은 선수 탭에서 정합니다. 지친 선수는 60분 이후 자동으로 교체됩니다.").note()
+            Text("경기 중에는 전술 성향만 바꿀 수 있습니다. 선발 11명은 선수 탭에서 정합니다. 지친 선수는 60분 이후 자동으로 교체됩니다.").note()
         }
         .font(.callout)
     }

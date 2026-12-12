@@ -141,7 +141,7 @@
 "경기 종료" = "Match over";
 "경기 중과 경기 종료 표시는 이 설정과 상관없이 나옵니다." = "Match-in-progress and match-over indicators show regardless of this setting.";
 "경기 중에는 개입하지 않습니다. 라인업과 선발은 선수 탭에서 정합니다." = "No changes during the match. Set the lineup and starters in the Players tab.";
-"경기 중에는 개입하지 않습니다. 선발 11명은 선수 탭에서 정합니다. 지친 선수는 60분 이후 자동으로 교체됩니다." = "No changes during the match. Set the starting eleven in the Players tab. Tired players are subbed automatically after minute 60.";
+"경기 중에는 전술 성향만 바꿀 수 있습니다. 선발 11명은 선수 탭에서 정합니다. 지친 선수는 60분 이후 자동으로 교체됩니다." = "Only the tactical approach can change during the match. Set the starting eleven in the Players tab. Tired players are subbed automatically after minute 60.";
 "경기가 끝난 뒤에 업데이트할 수 있습니다." = "You can update after the match ends.";
 "경기가 진행 중입니다." = "A match is in progress.";
 "경기당 연봉" = "Salary per match";
@@ -308,7 +308,7 @@
 "선발 11명 (%@)" = "Starting eleven (%@)";
 "선발 교체 실점: %lld점" = "Pull the starter after: %lld runs";
 "선발 교체 투구 수: %lld구" = "Pull the starter at: %lld pitches";
-"선발 다섯 명과 교체는 감독이 정합니다. 경기 중에는 개입하지 않습니다." = "The manager picks the starting five and substitutions. No changes during the match.";
+"선발 다섯 명과 교체는 감독이 정합니다. 경기 중에는 내 플레이 스타일만 바꿀 수 있습니다." = "The manager picks the starting five and substitutions. During the match you can change only your play style.";
 "선발 투수: 쉬는 날을 채우면 반드시 선발로 나옵니다 (시민 리그는 3경기에 한 번, 3부부터는 5경기에 한 번). 나오지 않는 날은 팀 경기를 지켜보고, 대신 훈련을 한 번 더 합니다." = "Starting pitcher: always starts once rested (every 3 matches in the amateur leagues, every 5 from Tier 3). On off days you watch the team play and get one extra training session.";
 "선발 투수는 등판 후 %lld경기를 쉬어야 다시 선발로 나옵니다." = "A starting pitcher must rest %lld matches before starting again.";
 "선발이 내려가면 가장 먼저 올라옵니다." = "First out of the bullpen when the starter leaves.";
@@ -606,7 +606,7 @@
 "평점 %@ · %@" = "Rating %@ · %@";
 "포메이션" = "Formation";
 "포메이션 %@: %@ 선발은 %lld명입니다. 감독 신뢰가 높으면 능력이 조금 낮아도 선발로 나옵니다." = "%2$@ starting spots in %1$@: %3$lld. With high coach's trust you start even if slightly weaker.";
-"포메이션, 전술, 선발 11명은 감독이 정합니다. 경기 중에는 개입하지 않습니다." = "The manager picks the formation, tactics and starting eleven. No changes during the match.";
+"포메이션, 전술, 선발 11명은 감독이 정합니다. 경기 중에는 내 플레이 스타일만 바꿀 수 있습니다." = "The manager picks the formation, tactics and starting eleven. During the match you can change only your play style.";
 "포인트 가드: 공을 운반하고 공격을 조립합니다. 패스·드리블이 중요하고, 어시스트로 평가받습니다." = "Point guard: brings the ball up and runs the offense. Passing and dribbling matter; judged by assists.";
 "포인트 하나에 그 능력치가 +%lld 오릅니다 (능력치 하나에 %lld개까지). 시작 능력과 성장 한계는 타고난 재능이라 선수마다 다르게 정해지고, 입단하면 스카우트 평가로 알려 줍니다." = "Each point raises that attribute by +%lld (up to %lld per attribute). Starting ability and growth ceiling are natural talent and differ per player; the scouting report tells you once you sign.";
 "프로텍터: 비싸고 강한 병력과 특수 능력. 병력이 모인 뒤의 결전이 강하고, 병력이 모이기 전이 약합니다. 컨트롤과 전략이 중요합니다." = "Protector: expensive, powerful units with special abilities. Strong in the decisive battle once the army is gathered, weak before that. Control and strategy matter.";
@@ -1123,7 +1123,7 @@
 "%@ 부상으로 %lld경기 더 쉬어야 합니다. 훈련 탭에서 연봉으로 치료를 받을 수 있습니다." = "Out for %2$lld more matches with a %1$@ injury. You can pay for treatment from your salary in the Training tab.";
 "연봉 쓰기" = "Spend salary";
 "지갑 %@" = "Wallet %@";
-"리그 경기마다 받는 연봉과, 시즌이 끝날 때 팬 수만큼 팔린 유니폼의 인센티브가 지갑에 쌓입니다. 토큰으로 버는 훈련 포인트와는 따로 셈해서, 연봉으로는 훈련할 수 없고 훈련 포인트로는 아래 것들을 살 수 없습니다. 값은 내 연봉의 한 경기 몫에 맞춰 정해져서, 연봉이 오르면 함께 오릅니다. 물리치료사와 영양사는 그 시즌 동안만 함께하고, 장비는 한 번 사면 계속 씁니다. 팀 훈련 캠프를 후원하면 나를 뺀 동료 모두의 세부 능력치가 1.5씩 올라 팀 전력이 오릅니다. 시즌에 두 번까지이고, 두 번째는 1.5배 비쌉니다." = "The salary you're paid each league match, plus a jersey-sales bonus at the end of each season (more fans sell more jerseys), goes into your wallet. It's kept apart from the training points you earn with tokens: salary can't buy training, and training points can't buy anything here. Prices are based on one match's worth of your salary, so they rise as your salary does. The physio and nutritionist stay for the current season; gear is yours to keep. Sponsoring a team training camp raises every teammate's attributes (not yours) by 1.5, lifting team strength. Up to twice a season; the second costs 1.5×.";
+"리그 경기마다 받는 연봉과, 시즌이 끝날 때 팬 수만큼 팔린 유니폼의 인센티브가 지갑에 쌓입니다. 토큰으로 버는 훈련 포인트와는 따로 셈해서, 연봉으로는 훈련할 수 없고 훈련 포인트로는 아래 것들을 살 수 없습니다. 값은 내 연봉의 한 경기 몫에 맞춰 정해져서, 연봉이 오르면 함께 오릅니다. 물리치료사와 영양사는 그 시즌 동안만 함께하고, 장비는 한 번 사면 계속 씁니다. 팀 훈련 캠프를 후원하면 나를 뺀 동료 모두의 세부 능력치가 3씩 올라 팀 전력이 오릅니다. 시즌에 두 번까지이고, 두 번째는 1.5배 비쌉니다." = "The salary you're paid each league match, plus a jersey-sales bonus at the end of each season (more fans sell more jerseys), goes into your wallet. It's kept apart from the training points you earn with tokens: salary can't buy training, and training points can't buy anything here. Prices are based on one match's worth of your salary, so they rise as your salary does. The physio and nutritionist stay for the current season; gear is yours to keep. Sponsoring a team training camp raises every teammate's attributes (not yours) by 3, lifting team strength. Up to twice a season; the second costs 1.5×.";
 "최고 단계" = "Top level";
 "이번 시즌 함께함" = "Hired this season";
 "부상 치료" = "Injury treatment";
@@ -1151,8 +1151,8 @@
 "팀 훈련 캠프는 시즌에 두 번까지 후원할 수 있습니다." = "You can sponsor a team training camp up to twice a season.";
 "이번 시즌 다 씀" = "Used up this season";
 "팀 훈련 캠프 후원" = "Sponsor a team camp";
-"동료 모두 능력치 +1.5 · 팀 전력 %lld · 이번 시즌 %lld/%lld" = "All teammates +1.5 · team strength %1$lld · this season %2$lld/%3$lld";
-"동료 모두 능력치 +1.5 (시즌에 두 번까지)" = "All teammates +1.5 (up to twice a season)";
+"동료 모두 능력치 +3 · 팀 전력 %lld · 이번 시즌 %lld/%lld" = "All teammates +3 · team strength %1$lld · this season %2$lld/%3$lld";
+"동료 모두 능력치 +3 (시즌에 두 번까지)" = "All teammates +3 (up to twice a season)";
 "팀 전력" = "Team strength";
 "%lld · 리그 평균 %lld (%lld위/%lld팀)" = "%1$lld · league avg %2$lld (#%3$lld of %4$lld)";
 "우리 팀 강도 %lld" = "Our strength %lld";
@@ -1162,3 +1162,10 @@
 "%@장 · 인센티브 %@" = "%@ sold · bonus %@";
 "이번 시즌 유니폼 (예상)" = "Jersey sales this season (est.)";
 "%@장 · %@" = "%@ · %@";
+
+/* In-match orders */
+"경기 중 지시" = "In-match orders";
+"경기 중 플레이 스타일" = "In-match play style";
+"이번 경기에만 적용됩니다. 경기 전 전술 성향은 그대로입니다." = "Applies to this match only. Your pre-match tactical approach stays as it is.";
+"이번 경기에만 적용됩니다. 경기 전 플레이 스타일은 그대로입니다." = "Applies to this match only. Your pre-match play style stays as it is.";
+"앞서면 수비적으로 지키고, 끌려가면 공격적으로 나서 보세요." = "When ahead, sit back and defend. When behind, push forward and attack.";

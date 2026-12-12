@@ -7,16 +7,18 @@ import Testing
     func 타자는_매_경기_선발로_나온다(position: Position) throws {
         var game = TestCareer.make(position, seed: 3)
         var auto = CareerAuto()
-        // 컵 경기에도 선발로 나오지만, 시즌 기록에는 리그 경기만 들어간다.
-        var league = 0
+        // 컵 경기에도 선발로 나오지만, 시즌 기록에는 리그 경기만 들어간다. 다쳐서 빠진 경기는 세지 않는다.
+        var league = 0, played = 0
         for _ in 1...8 {
-            if game.nextMatch()?.kind == .regular { league += 1 }
+            let injured = game.careerInjured
+            if game.nextMatch()?.kind == .regular, !injured { league += 1 }
             try auto.playOne(&game)
             let me = try #require(game.myPlayer)
             #expect(me.batting.games == league)
-            #expect(game.career?.lastRating != nil)
+            #expect((game.career?.lastRating != nil) == !injured)
+            if !injured { played += 1 }
         }
-        #expect(try #require(game.myPlayer).batting.plateAppearances >= 16)
+        #expect(try #require(game.myPlayer).batting.plateAppearances >= played * 2)
     }
 
     @Test func 선발_투수는_쉬는_날을_채우면_반드시_등판한다() throws {

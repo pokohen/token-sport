@@ -10,12 +10,12 @@ import Testing
 @Suite struct SportFingerprintTests {
     static let expected: [String: String] = [
         "football-club": "5c8db5a061496a73",
-        "career-SS": "12b2adbdbffb69e2",
-        "career-SP": "a8ee6aa722c62a08",
-        "career-FW": "3725f20fc3a1f08",
-        "career-GK": "943b522a8abfdcad",
-        "career-SG": "1e155926e9ffec03",
-        "career-PT": "7378eeb0be11d605",
+        "career-SS": "2bb83a0ada46f7b0",
+        "career-SP": "4b9c51e79a4d837d",
+        "career-FW": "ec42ab93b5bef7ed",
+        "career-GK": "181145cbc692a996",
+        "career-SG": "23933946bcb70b05",
+        "career-PT": "d049c4f092124dd1",
     ]
 
     /// 모든 선수, 구단, 순위, 소식, 커리어를 정해진 순서로 이어 붙여 해시한다.

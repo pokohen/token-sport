@@ -13,8 +13,10 @@ struct MatchTab: View {
                     live: live, myName: game.myPlayer?.name, myPerformance: game.careerLivePerformance,
                     myPlayer: game.myPlayer)
             } else if let live = game.liveFootball {
+                LiveOrderCard(game: game)
                 FootballLiveView(live: live, myName: game.myPlayer?.name, myPerformance: game.careerLivePerformance)
             } else if let live = game.liveBasketball {
+                LiveOrderCard(game: game)
                 BasketballLiveView(live: live, myName: game.myPlayer?.name, myPerformance: game.careerLivePerformance)
             } else if let live = game.liveDuel {
                 DuelLiveView(live: live, me: game.myPlayer, myPerformance: game.careerLivePerformance)
