@@ -12,8 +12,8 @@ struct PlayStyleCard: View {
              info: game.sport == .duel
                 ? String(localized: "세트 배정은 감독이 정합니다. 경기 중에는 개입하지 않습니다.")
                 : game.sport == .basketball
-                ? String(localized: "선발 다섯 명과 교체는 감독이 정합니다. 경기 중에는 개입하지 않습니다.")
-                : String(localized: "포메이션, 전술, 선발 11명은 감독이 정합니다. 경기 중에는 개입하지 않습니다.")) {
+                ? String(localized: "선발 다섯 명과 교체는 감독이 정합니다. 경기 중에는 내 플레이 스타일만 바꿀 수 있습니다.")
+                : String(localized: "포메이션, 전술, 선발 11명은 감독이 정합니다. 경기 중에는 내 플레이 스타일만 바꿀 수 있습니다.")) {
             if game.sport == .duel {
                 duel
             } else if game.myPlayer?.position == .goalkeeper {

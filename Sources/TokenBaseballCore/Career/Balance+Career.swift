@@ -89,7 +89,7 @@ extension Balance {
     public static let careerStartPointsPerStat = 2
     public static let careerStartTrust = 40.0
     /// 경기와 경기 사이에 할 수 있는 훈련 횟수.
-    public static let careerSessionsPerMatch = 5
+    public static let careerSessionsPerMatch = 10
     /// 이 나이부터는 훈련으로 능력치를 올릴 수 없다.
     public static let careerTrainingAgeLimit = 31
     /// 포지션별 훈련 한도 나이: 성장이 멈추는 나이와 같다.
@@ -291,11 +291,11 @@ extension Balance {
     public static let careerIntensiveCost = 10.0
     /// 값을 매길 때 한 경기 몫의 최소값 (연봉이 아주 낮아도 공짜가 되지 않게).
     public static let careerWalletMinPay = 1_000
-    /// 팀 훈련 캠프 후원: 처음 값(한 경기 몫 ×), 두 번째는 1.5배. 시즌에 두 번까지. 동료의 세부 능력치가 한 번에 +1.5.
+    /// 팀 훈련 캠프 후원: 처음 값(한 경기 몫 ×), 두 번째는 1.5배. 시즌에 두 번까지. 동료의 세부 능력치가 한 번에 +3.
     public static let careerTeamCampCost = 10.0
     public static let careerTeamCampCostGrowth = 1.5
     public static let careerTeamCampPerSeason = 2
-    public static let careerTeamCampBoost = 1.5
+    public static let careerTeamCampBoost = 3.0
     /// 장비 한 단계가 경기에서 주는 능력 변화.
     public static let careerGearStep = 0.01
 
